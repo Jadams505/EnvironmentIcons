@@ -40,7 +40,7 @@ public class UIDraggableContainer : UIPanel
 		base.DrawSelf(spriteBatch);
 		var dims = GetDimensions();
 		var bounds = dims.ToRectangle();
-		spriteBatch.Draw(TextureAssets.MagicPixel.Value, bounds, Color.White);
+		//spriteBatch.Draw(TextureAssets.MagicPixel.Value, bounds, Color.White);
 
 		if (ContainsPoint(Main.MouseScreen))
 		{
