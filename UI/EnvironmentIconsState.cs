@@ -1,4 +1,6 @@
-﻿using Microsoft.Xna.Framework;
+﻿using EnvironmentIcons.API;
+using Microsoft.Xna.Framework;
+using System.Linq;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
@@ -10,6 +12,7 @@ public class EnvironmentIconsState : UIState
 {
 	public UIDraggableContainer? Container { get; private set; }
 	public UIGrid? Icons { get; private set; }
+	public static int Tick { get; internal set; } = 0;
 
 	public override void OnInitialize()
 	{
@@ -28,30 +31,57 @@ public class EnvironmentIconsState : UIState
 		{
 			Width = { Percent = 1f },
 			Height = { Percent = 1f },
+			ListPadding = 0,
 		};
 		Container.Append(Icons);
 
-		for (int i = 0; i < 3; ++i)
+		foreach (var icon in EnvironmentIconLoader.icons)
 		{
-			var icon = new UIText($"I{i}");
-			Icons.Add(icon);
+			Icons.Add(new UIEnvironmentIcon(icon));
 		}
 	}
 
 	public override void Update(GameTime gameTime)
 	{
+			
 		base.Update(gameTime);
+		Tick++;
 
-		if (Main.GameUpdateCount % 300 == 0)
+		if (EnvironmentIconsState.Tick >= 10)
 		{
-			Icons!.Clear();
-			int max = Main.rand.Next(5, 50);
-			for (int i = 1; i < max; ++i)
+			EnvironmentIconsState.Tick = 0;
+			var icons = EnvironmentIconLoader.icons;
+			//Icons!.Clear();
+			//foreach (var icon in icons.Where(icon => icon.AppliesToEnvironment().IsMet()))
+			//{
+			//	var uiIcon = new UIEnvironmentIcon(icon)
+			//	{
+			//		Width = { Pixels = 30 },
+			//		Height = { Pixels = 30 },
+			//	};
+			//	Icons.Add(uiIcon);
+			//}
+
+			foreach (var icon in Icons._items)
 			{
-				var text = TextureAssets.Buff[i];
-				var icon = new UIImage(text);
-				Icons.Add(icon);
+				if (icon is not UIEnvironmentIcon envIcon) continue;
+
+				if (envIcon.ShouldBeActive)
+				{
+					envIcon.Width.Set(30, 0);
+					envIcon.Height.Set(30, 0);
+				}
+				else
+				{
+					envIcon.Width.Set(0, 0);
+					envIcon.Height.Set(0, 0);
+				}
 			}
+
+			//for (int i = 0; i < 10; ++i)
+			//{
+			//	Icons.Add(new UIText($"{i}"));
+			//}
 		}
 	}
 }
