@@ -43,26 +43,15 @@ public class EnvironmentIconsState : UIState
 
 	public override void Update(GameTime gameTime)
 	{
-			
 		base.Update(gameTime);
 		Tick++;
 
-		if (EnvironmentIconsState.Tick >= 10)
+		if (Tick >= 10)
 		{
-			EnvironmentIconsState.Tick = 0;
+			Tick = 0;
 			var icons = EnvironmentIconLoader.icons;
-			//Icons!.Clear();
-			//foreach (var icon in icons.Where(icon => icon.AppliesToEnvironment().IsMet()))
-			//{
-			//	var uiIcon = new UIEnvironmentIcon(icon)
-			//	{
-			//		Width = { Pixels = 30 },
-			//		Height = { Pixels = 30 },
-			//	};
-			//	Icons.Add(uiIcon);
-			//}
 
-			foreach (var icon in Icons._items)
+			foreach (var icon in Icons!._items)
 			{
 				if (icon is not UIEnvironmentIcon envIcon) continue;
 
@@ -77,11 +66,6 @@ public class EnvironmentIconsState : UIState
 					envIcon.Height.Set(0, 0);
 				}
 			}
-
-			//for (int i = 0; i < 10; ++i)
-			//{
-			//	Icons.Add(new UIText($"{i}"));
-			//}
 		}
 	}
 }

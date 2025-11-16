@@ -17,7 +17,6 @@ public class CrimsonEnvironmentIcon : BestiaryEnvironmentIcon
 
 	public override Condition AppliesToEnvironment()
 	{
-		//Main.NewText($"Crimson: {Condition.InCrimson.IsMet()}");
 		return Condition.InCrimson;
 	}
 }
@@ -44,8 +43,9 @@ public class GraveyardEnvironmentIcon : BestiaryEnvironmentIcon
 public class UndergroundJungleEnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => UndergroundJungle;
-	public override Condition AppliesToEnvironment() => new Condition("Conditions.InUndergroundJungle",
-		() => Condition.InJungle.IsMet() && Condition.InRockLayerHeight.IsMet()); // TODO: is this true?
+
+	public override Condition AppliesToEnvironment() => new("Conditions.InUndergroundJungle", () =>
+		Condition.InJungle.IsMet() && Condition.InRockLayerHeight.IsMet()); // TODO: is this true?
 }
 
 public class UnderworldEnvironmentIcon : BestiaryEnvironmentIcon
@@ -53,9 +53,95 @@ public class UnderworldEnvironmentIcon : BestiaryEnvironmentIcon
 	protected override IFilterInfoProvider InfoProvider => TheUnderworld;
 	public override Condition AppliesToEnvironment()
 	{
-		//Main.NewText($"Underworld: {Condition.InUnderworld.IsMet()}");
 		return Condition.InUnderworld;
 	}
+}
+
+public class Dungeon_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => TheDungeon;
+	public override Condition AppliesToEnvironment() => Condition.InDungeon;
+}
+
+public class Underground_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => Underground;
+	public override Condition AppliesToEnvironment() => Condition.InDirtLayerHeight;
+}
+
+public class Hallow_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => TheHallow;
+	public override Condition AppliesToEnvironment() => Condition.InHallow;
+}
+
+public class UndergroundMushroom_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => UndergroundMushroom;
+	public override Condition AppliesToEnvironment() => new("Conditions.InUndergroundMushroom", () => 
+		Main.LocalPlayer.ZoneGlowshroom && Condition.InRockLayerHeight.IsMet()); // TODO: check
+}
+
+public class Jungle_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => Jungle;
+	public override Condition AppliesToEnvironment() => Condition.InJungle;
+}
+
+public class Caverns_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => Caverns;
+	public override Condition AppliesToEnvironment() => Condition.InRockLayerHeight;
+}
+
+public class UndergroundSnow_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => UndergroundSnow;
+	public override Condition AppliesToEnvironment() => new("Conditions.InUndergroundSnow", () =>
+		Condition.InSnow.IsMet() && Condition.InRockLayerHeight.IsMet()); // TODO: check
+}
+
+public class Ocean_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => Ocean;
+	public override Condition AppliesToEnvironment() => Condition.InBeach;
+}
+
+public class SurfaceMushroom_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => SurfaceMushroom;
+	public override Condition AppliesToEnvironment() => new("Conditions.Glowshroom", () =>
+		Main.LocalPlayer.ZoneGlowshroom); // TODO: add surface?
+}
+
+public class UndergroundDesert_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => UndergroundDesert;
+	public override Condition AppliesToEnvironment() => Condition.InUndergroundDesert;
+}
+
+public class Snow_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => Snow;
+	public override Condition AppliesToEnvironment() => Condition.InSnow;
+}
+
+public class Desert_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => Desert;
+	public override Condition AppliesToEnvironment() => Condition.InDesert;
+}
+
+public class Meteor_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => Meteor;
+	public override Condition AppliesToEnvironment() => Condition.InMeteor;
+}
+
+public class Oasis_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => Oasis;
+	public override Condition AppliesToEnvironment() => new(LocalizedText.Empty, () => false); // Unused in vanilla
 }
 
 public abstract class BestiaryEnvironmentIcon : ModEnvironmentIcon
