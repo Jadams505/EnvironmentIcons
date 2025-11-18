@@ -1,5 +1,6 @@
 ﻿using EnvironmentIcons.API;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,6 +17,9 @@ public class UIEnvironmentIcon : UIElement
 
 	public UIEnvironmentIcon(ModEnvironmentIcon icon)
 	{
+		// fixes blurry textures
+		OverrideSamplerState = SamplerState.PointClamp;
+
 		_iconInfo = icon;
 		var element = _iconInfo.GetIconElement();
 		element.Width = new() { Percent = 1f };
@@ -38,5 +42,21 @@ public class UIEnvironmentIcon : UIElement
 		}
 	}
 
+	public override void Draw(SpriteBatch spriteBatch)
+	{
+		if (ShouldBeActive)
+			base.Draw(spriteBatch);
+	}
+
+	protected override void DrawSelf(SpriteBatch spriteBatch)
+	{
+		base.DrawSelf(spriteBatch);
+	}
+
 	public bool ShouldBeActive => _iconInfo.AppliesToEnvironment().IsMet();
+
+	protected override void DrawChildren(SpriteBatch spriteBatch)
+	{
+		base.DrawChildren(spriteBatch);
+	}
 }

@@ -51,6 +51,11 @@ public class UIDraggableContainer : UIPanel
 		spriteBatch.Draw(TextureAssets.MagicPixel.Value, resizingBounds, Color.Blue);
 	}
 
+	protected override void DrawChildren(SpriteBatch spriteBatch)
+	{
+		base.DrawChildren(spriteBatch);
+	}
+
 	public override void LeftMouseDown(UIMouseEvent evt)
 	{
 		LastMousePercent = Main.MouseScreen / Parent.GetDimensions().ToRectangle().Size();

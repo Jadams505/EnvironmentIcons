@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Terraria;
 using Terraria.GameContent.Bestiary;
+using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
@@ -142,6 +143,20 @@ public class Oasis_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => Oasis;
 	public override Condition AppliesToEnvironment() => new(LocalizedText.Empty, () => false); // Unused in vanilla
+}
+
+public class SpiderNest_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	public static bool ZoneSpiderNest(Player player)
+	{
+		var position = player.position.ToTileCoordinates();
+		var tile = Framing.GetTileSafely(position.X, position.Y);
+		return tile.WallType == WallID.SpiderUnsafe;
+	}
+
+	protected override IFilterInfoProvider InfoProvider => SpiderNest;
+	public override Condition AppliesToEnvironment() => new("Conditions.SpiderNest", 
+		() => ZoneSpiderNest(Main.LocalPlayer));
 }
 
 public abstract class BestiaryEnvironmentIcon : ModEnvironmentIcon

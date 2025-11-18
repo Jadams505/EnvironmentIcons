@@ -43,7 +43,6 @@ public class EnvironmentIconsState : UIState
 
 	public override void Update(GameTime gameTime)
 	{
-		base.Update(gameTime);
 		Tick++;
 
 		if (Tick >= 10)
@@ -67,5 +66,6 @@ public class EnvironmentIconsState : UIState
 				}
 			}
 		}
+		base.Update(gameTime);
 	}
 }
