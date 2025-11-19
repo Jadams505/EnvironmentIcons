@@ -14,6 +14,7 @@ namespace EnvironmentIcons.UI;
 public class UIEnvironmentIcon : UIElement
 {
 	private readonly ModEnvironmentIcon _iconInfo;
+	public bool ShouldBeActive { get; set; }
 
 	public UIEnvironmentIcon(ModEnvironmentIcon icon)
 	{
@@ -27,14 +28,12 @@ public class UIEnvironmentIcon : UIElement
 		Append(element);
 	}
 
-	public override void OnInitialize()
-	{
-		
-	}
-
 	public override void Update(GameTime gameTime)
 	{
+		ShouldBeActive = _iconInfo.AppliesToEnvironment().IsMet();
+
 		base.Update(gameTime);
+
 		if (IsMouseHovering)
 		{
 			string textValue = _iconInfo.DisplayName.Value;
@@ -52,8 +51,6 @@ public class UIEnvironmentIcon : UIElement
 	{
 		base.DrawSelf(spriteBatch);
 	}
-
-	public bool ShouldBeActive => _iconInfo.AppliesToEnvironment().IsMet();
 
 	protected override void DrawChildren(SpriteBatch spriteBatch)
 	{
