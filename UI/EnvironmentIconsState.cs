@@ -22,8 +22,8 @@ public class EnvironmentIconsState : UIState
 			Left = { Percent = 0.5f },
 			Width = { Percent = 0.1f },
 			Height = { Percent = 0.1f },
-			MinWidth = { Pixels = PaddingLeft + 30 + PaddingRight },
-			MinHeight = { Pixels = PaddingTop + 30 + PaddingBottom },
+			MinWidth = { Pixels = 24 + 30 },
+			MinHeight = { Pixels = 24 + 30 },
 		};
 		Append(Container);
 

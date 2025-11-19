@@ -1,17 +1,24 @@
-﻿using System;
+﻿using Humanizer;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Terraria;
 using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.Events;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 using static Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes;
+using static Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Events;
+using static Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Invasions;
+using static Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times;
 
 namespace EnvironmentIcons.API;
+
+#region Biomes
 public class CrimsonEnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => TheCrimson;
@@ -112,7 +119,7 @@ public class SurfaceMushroom_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => SurfaceMushroom;
 	public override Condition AppliesToEnvironment() => new("Conditions.Glowshroom", () =>
-		Main.LocalPlayer.ZoneGlowshroom && Main.LocalPlayer.ZoneOverworldHeight); // TODO: add surface?
+		Main.LocalPlayer.ZoneGlowshroom && Main.LocalPlayer.ZoneOverworldHeight);
 }
 
 public class UndergroundDesert_EnvironmentIcon : BestiaryEnvironmentIcon
@@ -274,6 +281,72 @@ public class Stardust_EnvironmentIcon : BestiaryEnvironmentIcon
 	protected override IFilterInfoProvider InfoProvider => StardustPillar;
 	public override Condition AppliesToEnvironment() => Condition.InTowerStardust;
 }
+#endregion Biomes
+
+#region Times
+public class DayTime_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => DayTime;
+	public override Condition AppliesToEnvironment() => Condition.TimeDay;
+}
+
+public class NightTime_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => NightTime;
+	public override Condition AppliesToEnvironment() => Condition.TimeNight;
+}
+#endregion Times
+
+#region Invasions
+public class Goblins_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => Goblins;
+	public override Condition AppliesToEnvironment() => new("Conditions.Goblins", 
+		() => Main.invasionType == InvasionID.GoblinArmy);
+}
+
+public class Pirates_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => Pirates;
+	public override Condition AppliesToEnvironment() => new("Conditions.Pirates",
+		() => Main.invasionType == InvasionID.PirateInvasion);
+}
+
+public class Martian_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => Martian;
+	public override Condition AppliesToEnvironment() => new("Conditions.Martian",
+		() => Main.invasionType == InvasionID.MartianMadness);
+}
+
+public class OldOnesArmy_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => OldOnesArmy;
+	public override Condition AppliesToEnvironment() => new("Conditions.OldOnesArmy",
+		() => DD2Event.Ongoing && Main.LocalPlayer.ZoneOldOneArmy);
+}
+
+public class PumpkinMoon_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => PumpkinMoon;
+	public override Condition AppliesToEnvironment() => new("Conditions.PumpkinMoon",
+		() => (Condition.InOverworldHeight.IsMet() || Condition.InSkyHeight.IsMet()) && !Main.dayTime && Main.pumpkinMoon);
+}
+
+public class FrostMoon_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => FrostMoon;
+	public override Condition AppliesToEnvironment() => new("Conditions.FrostMoon",
+		() => (Condition.InOverworldHeight.IsMet() || Condition.InSkyHeight.IsMet()) && !Main.dayTime && Main.snowMoon);
+}
+
+public class FrostLegion_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => FrostLegion;
+	public override Condition AppliesToEnvironment() => new("Conditions.FrostLegion",
+		() => Main.invasionType == InvasionID.SnowLegion);
+}
+#endregion Invasions
 
 public abstract class BestiaryEnvironmentIcon : ModEnvironmentIcon
 {
