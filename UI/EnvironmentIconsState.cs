@@ -1,5 +1,8 @@
 ﻿using EnvironmentIcons.API;
+using EnvironmentIcons.Config;
 using Microsoft.Xna.Framework;
+using System;
+using System.Diagnostics;
 using System.Linq;
 using Terraria;
 using Terraria.GameContent;
@@ -43,6 +46,8 @@ public class EnvironmentIconsState : UIState
 
 	public override void Update(GameTime gameTime)
 	{
+		Debug.Assert(Container is not null);
+
 		Tick++;
 
 		if (Tick >= 10)
@@ -66,6 +71,25 @@ public class EnvironmentIconsState : UIState
 				}
 			}
 		}
+
+		var config = ClientConfig.Instance;
+		Container.ApplyConfigSettings(config);
+		Container.MinWidth.Pixels = config.PanelOptions.Padding.Left + 30 + config.PanelOptions.Padding.Right;
+		Container.MinHeight.Pixels = config.PanelOptions.Padding.Top + 30 + config.PanelOptions.Padding.Bottom;
+
+		var dims = GetDimensions();
+		var percentY = 30 / dims.Height;
+		var percentX = 30 / dims.Width;
+
+		var containerDims = Container.GetDimensions();
+
+		var factorX = Container.Width.Percent / percentX;
+		var factorY = Container.Height.Percent / percentY;
+
+		//Container.Width.Percent = (int)Math.Ceiling(factorX) * percentX;
+		//Container.Height.Percent = (int)Math.Ceiling(factorY) * percentY;
+
+
 		base.Update(gameTime);
 	}
 }

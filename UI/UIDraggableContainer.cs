@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using EnvironmentIcons.Config;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
@@ -8,10 +9,12 @@ using System.Threading.Tasks;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
+using Terraria.ModLoader;
+using Terraria.ModLoader.UI;
 using Terraria.UI;
 
 namespace EnvironmentIcons.UI;
-public class UIDraggableContainer : UIPanel
+public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 {
 	private bool _dragging;
 	public bool Dragging => _dragging && !Main.ingameOptionsWindow && !Main.hideUI && !Main.mapFullscreen;
@@ -19,7 +22,12 @@ public class UIDraggableContainer : UIPanel
 	private bool _resizing;
 	public bool Resizing => _resizing && !Main.ingameOptionsWindow && !Main.hideUI && !Main.mapFullscreen;
 
-	public bool Locked => false;
+	private bool _locked;
+	public bool Locked => _locked;
+
+	public bool ShowBackground { get; set; }
+
+	public Vector2 ResizeFactor { get; set; }
 
 	protected Vector2 LastMousePercent { get; set; }
 
@@ -37,18 +45,24 @@ public class UIDraggableContainer : UIPanel
 
 	protected override void DrawSelf(SpriteBatch spriteBatch)
 	{
-		base.DrawSelf(spriteBatch);
-		var dims = GetDimensions();
-		var bounds = dims.ToRectangle();
-		//spriteBatch.Draw(TextureAssets.MagicPixel.Value, bounds, Color.White);
-
-		if (ContainsPoint(Main.MouseScreen))
+		if (ShowBackground || Dragging || Resizing || IsMouseHovering)
 		{
-			Main.LocalPlayer.mouseInterface = true;
-		}
+			base.DrawSelf(spriteBatch);
 
-		var resizingBounds = ResizingBounds().ToRectangle();
-		spriteBatch.Draw(TextureAssets.MagicPixel.Value, resizingBounds, Color.Blue);
+			var dims = GetDimensions();
+			var bounds = dims.ToRectangle();
+			//spriteBatch.Draw(TextureAssets.MagicPixel.Value, bounds, Color.White);
+
+			if (ContainsPoint(Main.MouseScreen))
+			{
+				Main.LocalPlayer.mouseInterface = true;
+			}
+
+			var resizingBounds = ResizingBounds().ToRectangle();
+			var resizingCenter = resizingBounds.Center();
+			var resizeAsset = EnvironmentIcons.Instance.Assets.Request<Texture2D>("Assets/Resize_Icon");
+			spriteBatch.Draw(resizeAsset.Value, resizingBounds, Color.White);
+		}
 	}
 
 	protected override void DrawChildren(SpriteBatch spriteBatch)
@@ -125,7 +139,7 @@ public class UIDraggableContainer : UIPanel
 	{
 		var dim = GetDimensions();
 		float percentBounds = 0.1f;
-		float minSize = 20f;
+		float minSize = 30f;
 		float size = minSize;
 		return new()
 		{
@@ -146,5 +160,21 @@ public class UIDraggableContainer : UIPanel
 			return true;
 		}
 		return false;
+	}
+
+	public virtual void ApplyConfigSettings(ClientConfig config)
+	{
+		PaddingLeft = config.PanelOptions.Padding.Left;
+		PaddingBottom = config.PanelOptions.Padding.Bottom;
+		PaddingRight = config.PanelOptions.Padding.Right;
+		PaddingTop = config.PanelOptions.Padding.Top;
+
+		_locked = config.PanelOptions.LockPosition;
+
+		ShowBackground = config.PanelOptions.ShowBackground;
+
+		// this might not work
+		config.PanelOptions.CachedPositionX = Width.Percent;
+		config.PanelOptions.CachedPositionY = Height.Percent;
 	}
 }

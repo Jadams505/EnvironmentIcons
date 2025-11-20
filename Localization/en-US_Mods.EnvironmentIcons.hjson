@@ -1,1 +1,63 @@
+Configs: {
+	ClientConfig: {
+		DisplayName: Client Config
 
+		PanelOptions: {
+			Label: Panel Options
+			Tooltip: ""
+		}
+	}
+
+	PanelSettings: {
+		Tooltip: ""
+
+		ShowBackground: {
+			Label: Show Background
+			Tooltip: ""
+		}
+
+		LockPosition: {
+			Label: Lock Position
+			Tooltip: ""
+		}
+
+		Padding: {
+			Label: Padding
+			Tooltip: ""
+		}
+
+		PositionX: {
+			Label: Position X
+			Tooltip: ""
+		}
+
+		PositionY: {
+			Label: Position Y
+			Tooltip: ""
+		}
+	}
+
+	Padding: {
+		Tooltip: ""
+
+		Top: {
+			Label: Top
+			Tooltip: ""
+		}
+
+		Bottom: {
+			Label: Bottom
+			Tooltip: ""
+		}
+
+		Left: {
+			Label: Left
+			Tooltip: ""
+		}
+
+		Right: {
+			Label: Right
+			Tooltip: ""
+		}
+	}
+}
