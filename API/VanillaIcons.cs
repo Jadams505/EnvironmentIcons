@@ -1,6 +1,7 @@
 ﻿using Humanizer;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.Tracing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -13,6 +14,7 @@ using Terraria.ModLoader;
 using Terraria.UI;
 using static Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes;
 using static Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Events;
+using Events = Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Events;
 using static Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Invasions;
 using static Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times;
 
@@ -347,6 +349,71 @@ public class FrostLegion_EnvironmentIcon : BestiaryEnvironmentIcon
 		() => Main.invasionType == InvasionID.SnowLegion);
 }
 #endregion Invasions
+
+#region Events
+public class SlimeRain_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => SlimeRain;
+	public override Condition AppliesToEnvironment() => new("Conditions.SlimeRain",
+		() => Main.slimeRain);
+}
+
+public class WindyDay_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => WindyDay;
+	public override Condition AppliesToEnvironment() => Condition.HappyWindyDay;
+}
+
+public class BloodMoon_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => BloodMoon;
+	public override Condition AppliesToEnvironment() => Condition.BloodMoon;
+}
+
+public class Halloween_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => Halloween;
+	public override Condition AppliesToEnvironment() => Condition.Halloween;
+}
+
+public class Rain_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => Events.Rain;
+	public override Condition AppliesToEnvironment() => Condition.InRain;
+}
+
+public class Christmas_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => Christmas;
+	public override Condition AppliesToEnvironment() => Condition.Christmas;
+}
+
+public class Eclipse_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => Eclipse;
+	public override Condition AppliesToEnvironment() => Condition.Eclipse;
+}
+
+public class Party_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => Party;
+	public override Condition AppliesToEnvironment() => Condition.BirthdayParty;
+}
+
+public class Blizzard_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => Blizzard;
+	public override Condition AppliesToEnvironment() => new("Conditions.Blizzard", () =>
+		Condition.InRain.IsMet() && Condition.InSnow.IsMet());
+}
+
+public class Sandstorm_EnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected override IFilterInfoProvider InfoProvider => Events.Sandstorm;
+	public override Condition AppliesToEnvironment() => new("Conditions.Sandstorm",
+		() => Main.slimeRain);
+}
+#endregion Events
 
 public abstract class BestiaryEnvironmentIcon : ModEnvironmentIcon
 {
