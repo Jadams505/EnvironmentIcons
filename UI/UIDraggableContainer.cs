@@ -27,7 +27,7 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 
 	public bool ShowBackground { get; set; }
 
-	public Vector2 ResizeFactor { get; set; }
+	public Vector2 ResizeFactor { get; set; } = new(float.BitIncrement(0), float.BitIncrement(0));
 
 	protected Vector2 LastMousePercent { get; set; }
 
@@ -94,7 +94,12 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 	public override void LeftMouseUp(UIMouseEvent evt)
 	{
 		_dragging = false;
+
 		_resizing = false;
+		var factorWidth = (int)Math.Round(Width.Percent / ResizeFactor.X);
+		Width.Percent = factorWidth * ResizeFactor.X;
+		var factorHeight = (int)Math.Round(Height.Percent / ResizeFactor.Y);
+		Height.Percent = factorHeight * ResizeFactor.Y;
 
 		base.LeftMouseUp(evt);
 	}
@@ -127,8 +132,6 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 			Vector2 delta = currentMousePercent - LastMousePercent;
 			float newWidth = Width.Percent + delta.X;
 			float newHeight = Height.Percent + delta.Y;
-			//newWidth = Math.Clamp(newWidth, 0, 1f - ((float)selfDim.Width / parentDim.Width));
-			//newHeight = Math.Clamp(newHeight, 0, 1f - ((float)selfDim.Height / parentDim.Height));
 			Width.Set(0, newWidth);
 			Height.Set(0, newHeight);
 			LastMousePercent = currentMousePercent;
@@ -174,7 +177,7 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 		ShowBackground = config.PanelOptions.ShowBackground;
 
 		// this might not work
-		config.PanelOptions.CachedPositionX = Width.Percent;
-		config.PanelOptions.CachedPositionY = Height.Percent;
+		config.PanelOptions.CachedPositionX = Top.Percent;
+		config.PanelOptions.CachedPositionY = Left.Percent;
 	}
 }

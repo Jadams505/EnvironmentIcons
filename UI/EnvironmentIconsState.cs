@@ -86,6 +86,8 @@ public class EnvironmentIconsState : UIState
 		var factorX = Container.Width.Percent / percentX;
 		var factorY = Container.Height.Percent / percentY;
 
+		Container.ResizeFactor = new(percentX, percentY);
+
 		//Container.Width.Percent = (int)Math.Ceiling(factorX) * percentX;
 		//Container.Height.Percent = (int)Math.Ceiling(factorY) * percentY;
 
