@@ -132,6 +132,8 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 			Vector2 delta = currentMousePercent - LastMousePercent;
 			float newWidth = Width.Percent + delta.X;
 			float newHeight = Height.Percent + delta.Y;
+			newWidth = Math.Clamp(newWidth, 0, 1);
+			newHeight = Math.Clamp(newHeight, 0, 1);
 			Width.Set(0, newWidth);
 			Height.Set(0, newHeight);
 			LastMousePercent = currentMousePercent;
