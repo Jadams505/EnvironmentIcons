@@ -4,8 +4,10 @@ using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Terraria.ModLoader.Config;
 
 namespace EnvironmentIcons.Config;
+
 public class PanelSettings
 {
 	[DefaultValue(false)]
@@ -14,18 +16,24 @@ public class PanelSettings
 	[DefaultValue(false)]
 	public bool LockPosition;
 
-	internal float CachedPositionX { get; set; }
-	public float PositionX => CachedPositionX;
+	[DefaultValue(true)]
+	public bool Enabled;
 
-	internal float CachedPositionY { get; set; }
-	public float PositionY => CachedPositionY;
+	[Range(0f, 1f)]
+	public float Top;
+	[Range(0f, 1f)]
+	public float Left;
+	[Range(0f, 1f)]
+	public float Width;
+	[Range(0f, 1f)]
+	public float Height;
 
 	public Padding Padding = new()
 	{
-		Top = 4,
-		Left = 4,
-		Right = 4,
-		Bottom = 4,
+		Top = 0,
+		Left = 0,
+		Right = 0,
+		Bottom = 0,
 	};
 
 	public override bool Equals(object? obj)
@@ -33,13 +41,15 @@ public class PanelSettings
 		return obj is PanelSettings settings &&
 			   ShowBackground == settings.ShowBackground &&
 			   LockPosition == settings.LockPosition &&
-			   PositionX == settings.PositionX &&
-			   PositionY == settings.PositionY &&
+			   Top == settings.Top &&
+			   Left == settings.Left &&
+			   Width == settings.Width &&
+			   Height == settings.Height &&
 			   EqualityComparer<Padding>.Default.Equals(Padding, settings.Padding);
 	}
 
 	public override int GetHashCode()
 	{
-		return HashCode.Combine(ShowBackground, LockPosition, PositionX, PositionY, Padding);
+		return HashCode.Combine(ShowBackground, LockPosition, Top, Left, Padding);
 	}
 }

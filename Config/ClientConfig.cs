@@ -13,5 +13,16 @@ public class ClientConfig : ModConfig
 
 	public override ConfigScope Mode => ConfigScope.ClientSide;
 
-	public PanelSettings PanelOptions = new();
+	public List<PanelConfiguration> PanelConfigurations = [];
+
+	public PanelSettings DefaultPanelSettings = new();
+
+	public PanelSettings GetCurrentSettings()
+	{
+		foreach (var pConfig in PanelConfigurations)
+		{
+			if (pConfig.Applies()) return pConfig.PanelOptions;
+		}
+		return DefaultPanelSettings;
+	}
 }

@@ -11,7 +11,7 @@ using Terraria.ModLoader.UI.Elements;
 using Terraria.UI;
 
 namespace EnvironmentIcons.UI;
-public class EnvironmentIconsState : UIState
+public class EnvironmentIconsState : UIState, IConfigurable<ClientConfig>
 {
 	public UIDraggableContainer? Container { get; private set; }
 	public UIGrid? Icons { get; private set; }
@@ -19,12 +19,13 @@ public class EnvironmentIconsState : UIState
 
 	public override void OnInitialize()
 	{
+		var config = ClientConfig.Instance.GetCurrentSettings();
 		Container = new()
 		{
-			Top = { Percent = 0.5f },
-			Left = { Percent = 0.5f },
-			Width = { Percent = 0.1f },
-			Height = { Percent = 0.1f },
+			Top = { Percent = config.Top },
+			Left = { Percent = config.Left },
+			Width = { Percent = config.Width },
+			Height = { Percent = config.Height },
 			MinWidth = { Pixels = 24 + 30 },
 			MinHeight = { Pixels = 24 + 30 },
 		};
@@ -72,26 +73,22 @@ public class EnvironmentIconsState : UIState
 			}
 		}
 
-		var config = ClientConfig.Instance;
-		Container.ApplyConfigSettings(config);
-		Container.MinWidth.Pixels = config.PanelOptions.Padding.Left + 30 + config.PanelOptions.Padding.Right;
-		Container.MinHeight.Pixels = config.PanelOptions.Padding.Top + 30 + config.PanelOptions.Padding.Bottom;
-
 		var dims = GetDimensions();
 		var percentY = 30 / dims.Height;
 		var percentX = 30 / dims.Width;
 
-		var containerDims = Container.GetDimensions();
-
-		var factorX = Container.Width.Percent / percentX;
-		var factorY = Container.Height.Percent / percentY;
-
 		Container.ResizeFactor = new(percentX, percentY);
 
-		//Container.Width.Percent = (int)Math.Ceiling(factorX) * percentX;
-		//Container.Height.Percent = (int)Math.Ceiling(factorY) * percentY;
-
-
 		base.Update(gameTime);
+	}
+
+    public void GetConfigSettings(ClientConfig config)
+    {
+		Container!.GetConfigSettings(config);
+    }
+
+    public void SetConfigSettings(ClientConfig config)
+    {
+		Container!.SetConfigSettings(config);
 	}
 }

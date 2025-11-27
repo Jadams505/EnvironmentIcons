@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using EnvironmentIcons.Config;
+using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -35,13 +36,16 @@ public class UISystem : ModSystem
 
 	public override void UpdateUI(GameTime gameTime)
 	{
-		base.UpdateUI(gameTime);
+		var config = ClientConfig.Instance;
+
+		IconsState!.GetConfigSettings(config);
 		_interface?.Update(gameTime);
+		IconsState.SetConfigSettings(config);
 	}
 
 	public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
 	{
-		int inventoryLayer = layers.FindIndex(layer => layer.Name.Equals("Vanilla: Achievement Complete Popups"));
+		int inventoryLayer = layers.FindIndex(layer => layer.Name.Equals("Vanilla: Resource Bars"));
 		if (inventoryLayer != -1)
 		{
 			layers.Insert(inventoryLayer, new LegacyGameInterfaceLayer(

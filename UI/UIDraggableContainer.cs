@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -24,6 +25,9 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 
 	private bool _locked;
 	public bool Locked => _locked;
+
+	private bool _enabled;
+	public bool Enabled => _enabled;
 
 	public bool ShowBackground { get; set; }
 
@@ -167,19 +171,34 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 		return false;
 	}
 
-	public virtual void ApplyConfigSettings(ClientConfig config)
+	public virtual void GetConfigSettings(ClientConfig config)
 	{
-		PaddingLeft = config.PanelOptions.Padding.Left;
-		PaddingBottom = config.PanelOptions.Padding.Bottom;
-		PaddingRight = config.PanelOptions.Padding.Right;
-		PaddingTop = config.PanelOptions.Padding.Top;
+		var options = config.GetCurrentSettings();
+		PaddingLeft = options.Padding.Left;
+		PaddingBottom = options.Padding.Bottom;
+		PaddingRight = options.Padding.Right;
+		PaddingTop = options.Padding.Top;
 
-		_locked = config.PanelOptions.LockPosition;
+		MinWidth.Pixels = options.Padding.Left + 30 + options.Padding.Right;
+		MinHeight.Pixels = options.Padding.Top + 30 + options.Padding.Bottom;
 
-		ShowBackground = config.PanelOptions.ShowBackground;
+		_locked = options.LockPosition;
+		_enabled = options.Enabled;
 
-		// this might not work
-		config.PanelOptions.CachedPositionX = Top.Percent;
-		config.PanelOptions.CachedPositionY = Left.Percent;
+		ShowBackground = options.ShowBackground;
+
+		Top.Percent = options.Top;
+		Left.Percent = options.Left;
+		Width.Percent = options.Width;
+		Height.Percent = options.Height;
+	}
+
+	public virtual void SetConfigSettings(ClientConfig config)
+	{
+		var options = config.GetCurrentSettings();
+		options.Top = Top.Percent;
+		options.Left = Left.Percent;
+		options.Width = Width.Percent;
+		options.Height = Height.Percent;
 	}
 }
