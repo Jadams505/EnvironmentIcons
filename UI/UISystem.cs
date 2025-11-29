@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using Terraria;
@@ -16,6 +17,8 @@ public class UISystem : ModSystem
 
 	private UserInterface? _interface = null;
 	public EnvironmentIconsState? IconsState { get; private set; } = null;
+
+	public bool IsVisible { get; private set; }
 
 	public override void Load()
 	{
@@ -38,9 +41,14 @@ public class UISystem : ModSystem
 	{
 		var config = ClientConfig.Instance;
 
-		IconsState!.GetConfigSettings(config);
-		_interface?.Update(gameTime);
-		IconsState.SetConfigSettings(config);
+		if (IsVisible && (!Main.hideUI || Main.mapFullscreen))
+		{
+			IconsState!.GetConfigSettings(config);
+			_interface?.Update(gameTime);
+			IconsState.SetConfigSettings(config);
+		}
+		IsVisible = false;
+		
 	}
 
 	public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
@@ -56,6 +64,7 @@ public class UISystem : ModSystem
 	public bool DrawGUI()
 	{
 		_interface?.Draw(Main.spriteBatch, new GameTime());
+		IsVisible = true;
 		return true;
 	}
 }

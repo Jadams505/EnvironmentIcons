@@ -42,9 +42,20 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 
 	public override void Update(GameTime gameTime)
 	{
+		if (!Enabled) 
+			return;
+
 		Drag();
 		Resize();
 		base.Update(gameTime);
+	}
+
+	public override void Draw(SpriteBatch spriteBatch)
+	{
+		if (!Enabled)
+			return;
+
+		base.Draw(spriteBatch);
 	}
 
 	protected override void DrawSelf(SpriteBatch spriteBatch)
@@ -55,7 +66,6 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 
 			var dims = GetDimensions();
 			var bounds = dims.ToRectangle();
-			//spriteBatch.Draw(TextureAssets.MagicPixel.Value, bounds, Color.White);
 
 			if (ContainsPoint(Main.MouseScreen))
 			{
