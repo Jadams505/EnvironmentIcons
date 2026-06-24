@@ -27,7 +27,19 @@ public class UIIconGrid : UIElement
 		};
 		Append(Grid);
 	}
-		
+
+	public override void OnInitialize()
+	{
+		foreach (var icon in EnvironmentIconLoader.icons)
+		{
+			var uiIcon = new UIEnvironmentIcon(icon)
+			{
+				Width = { Pixels = 30 },
+				Height = { Pixels = 30 },
+			};
+			Grid!.Add(uiIcon);
+		}
+	}
 
 	public override void Update(GameTime gameTime)
 	{
@@ -36,7 +48,7 @@ public class UIIconGrid : UIElement
 		{
 			EnvironmentIconsState.Tick = 0;
 			var icons = EnvironmentIconLoader.icons;
-			Grid!.Clear();
+			//Grid!.Clear();
 			//foreach (var icon in icons.Where(icon => icon.AppliesToEnvironment().IsMet()))
 			//{
 			//	var uiIcon = new UIEnvironmentIcon(icon)
@@ -47,6 +59,7 @@ public class UIIconGrid : UIElement
 			//	Grid.Add(uiIcon);
 			//}
 
+			/*
 			foreach (var icon in icons)
 			{
 				var uiIcon = new UIEnvironmentIcon(icon)
@@ -55,6 +68,25 @@ public class UIIconGrid : UIElement
 					Height = { Pixels = 30 },
 				};
 				Grid.Add(uiIcon);
+			}
+			*/
+
+			foreach (var icon in Grid._items)
+			{
+				if (icon is UIEnvironmentIcon uiEnvIcon)
+				{
+					// check whether applies and change size accordingly
+					if (uiEnvIcon.ShouldBeActive)
+					{
+						uiEnvIcon.Width = new(pixels: 30f, 0f);
+						uiEnvIcon.Height = new(pixels: 30f, 0f);
+					}
+					else
+					{
+						uiEnvIcon.Width = new(pixels: 0f, 0f);
+						uiEnvIcon.Height = new(pixels: 0f, 0f);
+					}
+				}
 			}
 		}
 	}

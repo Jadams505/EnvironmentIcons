@@ -1,12 +1,15 @@
-﻿using Microsoft.Xna.Framework;
+﻿using EnvironmentIcons.ChatTags;
+using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Terraria;
+using Terraria.Chat;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.UI.Chat;
 using Terraria.WorldBuilding;
 
 namespace EnvironmentIcons;
@@ -20,6 +23,7 @@ public class EnvironmentSystem : ModSystem
 
 	public override void Load()
 	{
+		ChatManager.Register<NpcTagHandler>("npctag"); // TODO: find a better place for this
 		On_SceneMetrics.ScanAndExportToMain += On_SceneMetrics_ScanAndExportToMain;
 	}
 

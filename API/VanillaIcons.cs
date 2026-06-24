@@ -17,6 +17,7 @@ using static Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonT
 using Events = Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Events;
 using static Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Invasions;
 using static Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times;
+using EnvironmentIcons.Util;
 using Terraria.GameContent.RGB;
 
 namespace EnvironmentIcons.API;
@@ -422,4 +423,9 @@ public abstract class BestiaryEnvironmentIcon : ModEnvironmentIcon
 
 	public override LocalizedText DisplayName => Language.GetText(InfoProvider.GetDisplayNameKey());
 	public override UIElement GetIconElement() => InfoProvider.GetFilterImage();
+    public override IEnumerable<int> GetNpcs()
+    {
+		return TooltipUtil.GetBestiaryEntriesWithMatchingFilter(InfoProvider)
+			.Select(e => e.NpcId);
+    }
 }

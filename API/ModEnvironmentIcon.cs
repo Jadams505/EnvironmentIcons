@@ -1,7 +1,6 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
+using System.Collections.Generic;
 using Terraria;
-using Terraria.GameContent.ItemDropRules;
 using Terraria.GameContent.UI.Elements;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -36,6 +35,17 @@ public abstract class ModEnvironmentIcon : ModType, ILocalizedModType
 	{
 		var asset = Main.Assets.Request<Texture2D>("Images/UI/Bestiary/Icon_Tags_Shadow");
 		return new UIImage(asset);
+	}
+
+	public virtual IEnumerable<int> GetNpcs()
+	{
+		return [];
+	}
+
+	public virtual string Tooltip()
+	{
+		var applies = AppliesToEnvironment();
+		return applies.Description.Value;
 	}
 
 	public virtual Condition AppliesToEnvironment() => new(LocalizedText.Empty, () => false);
