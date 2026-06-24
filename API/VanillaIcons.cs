@@ -17,6 +17,7 @@ using static Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonT
 using Events = Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Events;
 using static Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Invasions;
 using static Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times;
+using Terraria.GameContent.RGB;
 
 namespace EnvironmentIcons.API;
 
@@ -411,7 +412,7 @@ public class Sandstorm_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => Events.Sandstorm;
 	public override Condition AppliesToEnvironment() => new("Conditions.Sandstorm",
-		() => Main.slimeRain);
+		CommonConditions.Weather.Sandstorm.IsActive);
 }
 #endregion Events
 
