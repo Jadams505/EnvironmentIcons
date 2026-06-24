@@ -25,21 +25,11 @@ public class EnvironmentIconLoader
 
 	internal static string GetTooltip(int type)
 	{
-		var builder = new StringBuilder();
 		var icon = GetIcon(type);
 		if (icon is null)
 			return "";
 
-		var tooltip = icon.Tooltip();
-		builder.AppendLine(tooltip);
-
-		foreach (var npc in icon.GetNpcs())
-		{
-			var name = Lang.GetNPCNameValue(npc);
-			builder.AppendLine(name);
-		}
-
-		return builder.ToString();
+		return icon.Description.Value;
 	}
 
 	internal static void Unload()

@@ -422,10 +422,6 @@ public abstract class BestiaryEnvironmentIcon : ModEnvironmentIcon
 	protected abstract IFilterInfoProvider InfoProvider { get; }
 
 	public override LocalizedText DisplayName => Language.GetText(InfoProvider.GetDisplayNameKey());
+    public override LocalizedText Description => AppliesToEnvironment().Description;
 	public override UIElement GetIconElement() => InfoProvider.GetFilterImage();
-    public override IEnumerable<int> GetNpcs()
-    {
-		return TooltipUtil.GetBestiaryEntriesWithMatchingFilter(InfoProvider)
-			.Select(e => e.NpcId);
-    }
 }

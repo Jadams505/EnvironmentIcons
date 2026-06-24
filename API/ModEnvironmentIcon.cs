@@ -37,11 +37,6 @@ public abstract class ModEnvironmentIcon : ModType, ILocalizedModType
 		return new UIImage(asset);
 	}
 
-	public virtual IEnumerable<int> GetNpcs()
-	{
-		return [];
-	}
-
 	public virtual string Tooltip()
 	{
 		var applies = AppliesToEnvironment();

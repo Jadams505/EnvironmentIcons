@@ -19,11 +19,6 @@ public class UIEnvironmentIcon : UIElement
 {
 	private readonly ModEnvironmentIcon _iconInfo;
 	public bool ShouldBeActive { get; set; }
-	
-	/// <summary>
-	/// When a icon is selected it displays its tooltip
-	/// </summary>
-	public bool Selected { get; set; }
 
 	public UIEnvironmentIcon(ModEnvironmentIcon icon)
 	{
@@ -37,26 +32,15 @@ public class UIEnvironmentIcon : UIElement
 		Append(element);
 	}
 
-	public virtual void Clear()
-	{
-		ShouldBeActive = false;
-		Selected = false;
-	}
-
 	public override void Update(GameTime gameTime)
 	{
 		ShouldBeActive = _iconInfo.AppliesToEnvironment().IsMet();
-
-		if (!ShouldBeActive)
-			Selected = false;
 
 		base.Update(gameTime);
 	}
 
     public override void LeftClick(UIMouseEvent evt)
     {
-		Selected = !Selected;
-
         base.LeftClick(evt);
     }
 
@@ -70,18 +54,12 @@ public class UIEnvironmentIcon : UIElement
 	{
 		base.DrawSelf(spriteBatch);
 
-		if (Selected)
+		if (IsMouseHovering)
 		{
 			string textValue = _iconInfo.DisplayName.Value;
-			string tooltip = EnvironmentIconLoader.GetTooltip(_iconInfo.Type);
-			UICommon.TooltipMouseText(textValue + "\n" + tooltip);
-		}
-
-		if (IsMouseHovering && !Selected)
-		{
-			string textValue = _iconInfo.DisplayName.Value;
-			UICommon.TooltipMouseText(textValue);
-		}
+            string tooltip = EnvironmentIconLoader.GetTooltip(_iconInfo.Type);
+            UICommon.TooltipMouseText(textValue + "\n" + tooltip);
+        }
 	}
 
 	protected override void DrawChildren(SpriteBatch spriteBatch)
