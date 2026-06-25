@@ -25,7 +25,15 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 
 	public Vector2 ResizeFactor { get; set; } = new(float.BitIncrement(0), float.BitIncrement(0));
 
-	protected Vector2 LastMousePercent { get; set; }
+	private Vector2 _lastMousePercent;
+	protected Vector2 LastMousePercent
+	{
+		get => _lastMousePercent;
+		set
+		{
+			_lastMousePercent = new(Math.Clamp(value.X, 0, 1f), Math.Clamp(value.Y, 0, 1f));
+		}
+	}
 
 	public override void OnInitialize()
 	{
@@ -39,6 +47,16 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 
 		Drag();
 		Resize();
+
+		// If the container is off screen for any other reason, return it back on screen
+		// This is needed when the UI Scale or resolution changes 
+		if (!Resizing && !Dragging)
+		{
+			ForceToResizeFactor();
+
+			ForceOnScreen(Left.Percent, Top.Percent);
+		}
+
 		base.Update(gameTime);
 	}
 
@@ -78,9 +96,10 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 
 	public override void LeftMouseDown(UIMouseEvent evt)
 	{
-		LastMousePercent = Main.MouseScreen / Parent.GetDimensions().ToRectangle().Size();
+		var localMousePercent = Main.MouseScreen / Parent.GetDimensions().ToRectangle().Size();
+		LastMousePercent = localMousePercent;
 
-		if (!Locked)
+        if (!Locked)
 		{
 			Main.LocalPlayer.mouseInterface = true;
 
@@ -100,14 +119,11 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 	public override void LeftMouseUp(UIMouseEvent evt)
 	{
 		_dragging = false;
-
 		_resizing = false;
-		var factorWidth = (int)Math.Round(Width.Percent / ResizeFactor.X);
-		Width.Percent = factorWidth * ResizeFactor.X;
-		var factorHeight = (int)Math.Round(Height.Percent / ResizeFactor.Y);
-		Height.Percent = factorHeight * ResizeFactor.Y;
 
-		base.LeftMouseUp(evt);
+        ForceToResizeFactor();
+
+        base.LeftMouseUp(evt);
 	}
 
 	protected virtual void Drag()
@@ -117,13 +133,14 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 			var parentDim = Parent.GetDimensions().ToRectangle();
 			var selfDim = GetDimensions().ToRectangle();
 			Vector2 currentMousePercent = Main.MouseScreen / parentDim.Size();
-			Vector2 delta = currentMousePercent - LastMousePercent;
+			currentMousePercent.X = Math.Clamp(currentMousePercent.X, 0, 1f);
+            currentMousePercent.Y = Math.Clamp(currentMousePercent.Y, 0, 1f);
+
+            Vector2 delta = currentMousePercent - LastMousePercent;
 			float newX = Left.Percent + delta.X;
 			float newY = Top.Percent + delta.Y;
-			newX = Math.Clamp(newX, 0, 1f - ((float)selfDim.Width / parentDim.Width));
-			newY = Math.Clamp(newY, 0, 1f - ((float)selfDim.Height / parentDim.Height));
-			Left.Set(0, newX);
-			Top.Set(0, newY);
+			ForceOnScreen(newX, newY);
+
 			LastMousePercent = currentMousePercent;
 		}
 	}
@@ -135,9 +152,13 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 			var parentDim = Parent.GetDimensions().ToRectangle();
 			var selfDim = GetDimensions().ToRectangle();
 			Vector2 currentMousePercent = Main.MouseScreen / parentDim.Size();
+			currentMousePercent.X = Math.Clamp(currentMousePercent.X, 0, 1f);
+			currentMousePercent.Y = Math.Clamp(currentMousePercent.Y, 0, 1f);
+
 			Vector2 delta = currentMousePercent - LastMousePercent;
 			float newWidth = Width.Percent + delta.X;
 			float newHeight = Height.Percent + delta.Y;
+
 			newWidth = Math.Clamp(newWidth, 0, 1);
 			newHeight = Math.Clamp(newHeight, 0, 1);
 			Width.Set(0, newWidth);
@@ -145,6 +166,25 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 			LastMousePercent = currentMousePercent;
 		}
 	}
+
+	private void ForceToResizeFactor()
+	{
+        var factorWidth = (int)Math.Round(Width.Percent / ResizeFactor.X);
+        Width.Percent = factorWidth * ResizeFactor.X;
+        var factorHeight = (int)Math.Round(Height.Percent / ResizeFactor.Y);
+        Height.Percent = factorHeight * ResizeFactor.Y;
+    }
+
+	private void ForceOnScreen(float newX, float newY)
+	{
+        var parentDim = Parent.GetDimensions().ToRectangle();
+        var selfDim = GetDimensions().ToRectangle();
+
+        newX = Math.Clamp(newX, 0, 1f - ((float)selfDim.Width / parentDim.Width));
+        newY = Math.Clamp(newY, 0, 1f - ((float)selfDim.Height / parentDim.Height));
+        Left.Set(0, newX);
+        Top.Set(0, newY);
+    }
 
 	private CalculatedStyle ResizingBounds()
 	{
