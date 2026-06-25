@@ -36,11 +36,5 @@ public abstract class ModEnvironmentIcon : ModType, ILocalizedModType
 		return new UIImage(asset);
 	}
 
-	public virtual string Tooltip()
-	{
-		var applies = AppliesToEnvironment();
-		return applies.Description.Value;
-	}
-
 	public virtual Condition AppliesToEnvironment() => new(LocalizedText.Empty, () => false);
 }

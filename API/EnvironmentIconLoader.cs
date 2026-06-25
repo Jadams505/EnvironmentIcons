@@ -17,13 +17,13 @@ public class EnvironmentIconLoader
 		return type >= 0 && type < IconCount ? icons[type] : null;
 	}
 
-	internal static string GetTooltip(int type)
+	internal static string GetDescription(int type)
 	{
 		var icon = GetIcon(type);
 		if (icon is null)
 			return "";
 
-		return icon.Tooltip();
+		return icon.Description.Value;
 	}
 
 	internal static void Unload()

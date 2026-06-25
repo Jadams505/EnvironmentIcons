@@ -47,7 +47,7 @@ public class UIEnvironmentIcon : UIElement
 		if (IsMouseHovering)
 		{
 			string textValue = _iconInfo.DisplayName.Value;
-            string tooltip = EnvironmentIconLoader.GetTooltip(_iconInfo.Type);
+            string tooltip = EnvironmentIconLoader.GetDescription(_iconInfo.Type);
             UICommon.TooltipMouseText(textValue + "\n" + tooltip);
         }
 	}
