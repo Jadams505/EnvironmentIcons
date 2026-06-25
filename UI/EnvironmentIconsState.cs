@@ -1,12 +1,7 @@
 ﻿using EnvironmentIcons.API;
 using EnvironmentIcons.Config;
 using Microsoft.Xna.Framework;
-using System;
 using System.Diagnostics;
-using System.Linq;
-using Terraria;
-using Terraria.GameContent;
-using Terraria.GameContent.UI.Elements;
 using Terraria.ModLoader.UI.Elements;
 using Terraria.UI;
 

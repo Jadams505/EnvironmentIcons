@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Terraria;
-using Terraria.ID;
+﻿using System.Collections.Generic;
 
 namespace EnvironmentIcons.API;
 public class EnvironmentIconLoader
@@ -29,7 +23,7 @@ public class EnvironmentIconLoader
 		if (icon is null)
 			return "";
 
-		return icon.Description.Value;
+		return icon.Tooltip();
 	}
 
 	internal static void Unload()
