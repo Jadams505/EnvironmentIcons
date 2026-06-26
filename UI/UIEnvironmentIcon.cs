@@ -24,7 +24,7 @@ public class UIEnvironmentIcon : UIElement
 
 	public override void Update(GameTime gameTime)
 	{
-		ShouldBeActive = _iconInfo.AppliesToEnvironment().IsMet();
+		ShouldBeActive = _iconInfo.Applies().IsMet();
 
 		base.Update(gameTime);
 	}

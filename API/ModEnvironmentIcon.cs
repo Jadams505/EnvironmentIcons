@@ -26,15 +26,24 @@ public abstract class ModEnvironmentIcon : ModType, ILocalizedModType
 	public virtual LocalizedText DisplayName => this.GetLocalization(nameof(DisplayName), PrettyPrintName);
 
 	/// <summary>
-	/// The translations for the description of this icon.
+	/// The translations for the description of this icon. <para/>
+	/// By default uses the description returned by <see cref="Applies"/>.
 	/// </summary>
-	public virtual LocalizedText Description => this.GetLocalization(nameof(Description), () => "");
+	public virtual LocalizedText Description => Applies().Description;
 
+	/// <summary>
+	/// The UIElement that gets displayed for this icon.
+	/// <para/> Vanilla icons use <see cref="UIImage"/>.
+	/// </summary>
 	public virtual UIElement GetIconElement()
 	{
 		var asset = Main.Assets.Request<Texture2D>("Images/UI/Bestiary/Icon_Tags_Shadow");
 		return new UIImage(asset);
 	}
 
-	public virtual Condition AppliesToEnvironment() => new(LocalizedText.Empty, () => false);
+	/// <summary>
+	/// Use this to configure when the icon should be seen in the UI.
+	/// </summary>
+	/// <returns></returns>
+	public virtual Condition Applies() => new(LocalizedText.Empty, () => false);
 }
