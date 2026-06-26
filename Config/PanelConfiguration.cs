@@ -11,7 +11,13 @@ public class PanelConfiguration
         MiniMapShowing = false,
     };
 
-    public PanelSettings PanelOptions = new();
+    public PanelSettings PanelOptions = new()
+    {
+        Enabled = true,
+        Left = 0.6f,
+        Width = 0.15f,
+        Height = 0.01f,
+    };
 
     public bool Applies()
     {

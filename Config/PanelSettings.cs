@@ -38,6 +38,7 @@ public class PanelSettings
 		return obj is PanelSettings settings &&
 			   ShowBackground == settings.ShowBackground &&
 			   LockPosition == settings.LockPosition &&
+			   Enabled == settings.Enabled &&
 			   Top == settings.Top &&
 			   Left == settings.Left &&
 			   Width == settings.Width &&
@@ -47,6 +48,6 @@ public class PanelSettings
 
 	public override int GetHashCode()
 	{
-		return HashCode.Combine(ShowBackground, LockPosition, Top, Left, Padding);
+		return HashCode.Combine(ShowBackground, LockPosition, Enabled, Top, Left, Padding);
 	}
 }

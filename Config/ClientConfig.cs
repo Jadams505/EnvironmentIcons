@@ -11,7 +11,13 @@ public class ClientConfig : ModConfig
 
 	public List<PanelConfiguration> PanelConfigurations = [];
 
-	public PanelSettings DefaultPanelSettings = new();
+	public PanelSettings DefaultPanelSettings = new()
+	{
+        Enabled = true,
+        Left = 0.6f,
+        Width = 0.15f,
+        Height = 0.01f,
+    };
 
 	public PanelSettings GetCurrentSettings()
 	{
