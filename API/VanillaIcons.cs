@@ -34,7 +34,7 @@ public class CorruptionEnvironmentIcon : BestiaryEnvironmentIcon
 public class SurfaceEnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => Surface;
-	public override Condition Applies() => new("Conditions.InForest", () => Main.LocalPlayer.ZoneForest);
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.InForest", () => Main.LocalPlayer.ZoneForest);
 }
 
 public class GraveyardEnvironmentIcon : BestiaryEnvironmentIcon
@@ -47,8 +47,8 @@ public class UndergroundJungleEnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => UndergroundJungle;
 
-	public override Condition Applies() => new("Conditions.InUndergroundJungle", () =>
-		Condition.InJungle.IsMet() && Condition.InRockLayerHeight.IsMet()); // TODO: is this true?
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.InUndergroundJungle",
+		CommonConditions.UndergroundBiome.Jungle.IsActive);
 }
 
 public class UnderworldEnvironmentIcon : BestiaryEnvironmentIcon
@@ -81,8 +81,8 @@ public class Hallow_EnvironmentIcon : BestiaryEnvironmentIcon
 public class UndergroundMushroom_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => UndergroundMushroom;
-	public override Condition Applies() => new("Conditions.InUndergroundMushroom", () => 
-		Main.LocalPlayer.ZoneGlowshroom && Condition.InRockLayerHeight.IsMet()); // TODO: check
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.InUndergroundMushroom",
+		CommonConditions.UndergroundBiome.Mushroom.IsActive);
 }
 
 public class Jungle_EnvironmentIcon : BestiaryEnvironmentIcon
@@ -100,8 +100,8 @@ public class Caverns_EnvironmentIcon : BestiaryEnvironmentIcon
 public class UndergroundSnow_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => UndergroundSnow;
-	public override Condition Applies() => new("Conditions.InUndergroundSnow", () =>
-		Condition.InSnow.IsMet() && Condition.InRockLayerHeight.IsMet()); // TODO: check
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.InUndergroundSnow",
+		CommonConditions.UndergroundBiome.Ice.IsActive); // TODO: check
 }
 
 public class Ocean_EnvironmentIcon : BestiaryEnvironmentIcon
@@ -113,8 +113,8 @@ public class Ocean_EnvironmentIcon : BestiaryEnvironmentIcon
 public class SurfaceMushroom_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => SurfaceMushroom;
-	public override Condition Applies() => new("Conditions.Glowshroom", () =>
-		Main.LocalPlayer.ZoneGlowshroom && Main.LocalPlayer.ZoneOverworldHeight);
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.Glowshroom",
+		CommonConditions.SurfaceBiome.Mushroom.IsActive);
 }
 
 public class UndergroundDesert_EnvironmentIcon : BestiaryEnvironmentIcon
@@ -162,7 +162,7 @@ public class SpiderNest_EnvironmentIcon : BestiaryEnvironmentIcon
 	}
 
 	protected override IFilterInfoProvider InfoProvider => SpiderNest;
-	public override Condition Applies() => new("Conditions.SpiderNest", 
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.SpiderNest", 
 		() => ZoneSpiderNest(Main.LocalPlayer));
 }
 
@@ -175,42 +175,42 @@ public class Temple_EnvironmentIcon : BestiaryEnvironmentIcon
 public class CorruptUndergroundDesert_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => CorruptUndergroundDesert;
-	public override Condition Applies() => new("Conditions.CorruptUndergroundDesert", () => 
-		Condition.InUndergroundDesert.IsMet() && Condition.InCorrupt.IsMet());
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.CorruptUndergroundDesert",
+		CommonConditions.UndergroundBiome.CorruptDesert.IsActive);
 }
 
 public class CrimsonUndergroundDesert_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => CrimsonUndergroundDesert;
-	public override Condition Applies() => new("Conditions.CrimsonUndergroundDesert", () =>
-		Condition.InUndergroundDesert.IsMet() && Condition.InCrimson.IsMet());
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.CrimsonUndergroundDesert",
+		CommonConditions.UndergroundBiome.CrimsonDesert.IsActive);
 }
 
 public class HallowUndergroundDesert_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => HallowUndergroundDesert;
-	public override Condition Applies() => new("Conditions.HallowUndergroundDesert", () =>
-		Condition.InUndergroundDesert.IsMet() && Condition.InHallow.IsMet());
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.HallowUndergroundDesert",
+		CommonConditions.UndergroundBiome.HallowDesert.IsActive);
 }
 
 public class CorruptDesert_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => CorruptDesert;
-	public override Condition Applies() => new("Conditions.CorruptDesert", () =>
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.CorruptDesert", () =>
 		Condition.InDesert.IsMet() && Condition.InCorrupt.IsMet());
 }
 
 public class CrimsonDesert_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => CrimsonDesert;
-	public override Condition Applies() => new("Conditions.CrimsonDesert", () =>
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.CrimsonDesert", () =>
 		Condition.InDesert.IsMet() && Condition.InCrimson.IsMet());
 }
 
 public class HallowDesert_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => HallowDesert;
-	public override Condition Applies() => new("Conditions.HallowDesert", () =>
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.HallowDesert", () =>
 		Condition.InDesert.IsMet() && Condition.InHallow.IsMet());
 }
 
@@ -229,21 +229,21 @@ public class Marble_EnvironmentIcon : BestiaryEnvironmentIcon
 public class CorruptIce_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => CorruptIce;
-	public override Condition Applies() => new("Conditions.CorruptIce", () =>
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.CorruptIce", () =>
 		Condition.InCorrupt.IsMet() && Condition.InSnow.IsMet());
 }
 
 public class HallowIce_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => HallowIce;
-	public override Condition Applies() => new("Conditions.HallowIce", () =>
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.HallowIce", () =>
 		Condition.InHallow.IsMet() && Condition.InSnow.IsMet());
 }
 
 public class CrimsonIce_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => CrimsonIce;
-	public override Condition Applies() => new("Conditions.CrimsonIce", () =>
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.CrimsonIce", () =>
 		Condition.InCrimson.IsMet() && Condition.InSnow.IsMet());
 }
 
@@ -296,50 +296,50 @@ public class NightTime_EnvironmentIcon : BestiaryEnvironmentIcon
 public class Goblins_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => Goblins;
-	public override Condition Applies() => new("Conditions.Goblins", 
-		() => Main.invasionType == InvasionID.GoblinArmy);
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.Goblins", 
+		CommonConditions.Events.GoblinArmy.IsActive);
 }
 
 public class Pirates_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => Pirates;
-	public override Condition Applies() => new("Conditions.Pirates",
-		() => Main.invasionType == InvasionID.PirateInvasion);
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.Pirates",
+		CommonConditions.Events.PirateInvasion.IsActive);
 }
 
 public class Martian_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => Martian;
-	public override Condition Applies() => new("Conditions.Martian",
-		() => Main.invasionType == InvasionID.MartianMadness);
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.Martian",
+		CommonConditions.Events.MartianMadness.IsActive);
 }
 
 public class OldOnesArmy_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => OldOnesArmy;
-	public override Condition Applies() => new("Conditions.OldOnesArmy",
-		() => DD2Event.Ongoing && Main.LocalPlayer.ZoneOldOneArmy);
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.OldOnesArmy",
+		CommonConditions.Events.DD2Event.IsActive);
 }
 
 public class PumpkinMoon_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => PumpkinMoon;
-	public override Condition Applies() => new("Conditions.PumpkinMoon",
-		() => (Condition.InOverworldHeight.IsMet() || Condition.InSkyHeight.IsMet()) && !Main.dayTime && Main.pumpkinMoon);
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.PumpkinMoon",
+		CommonConditions.Events.PumpkinMoon.IsActive);
 }
 
 public class FrostMoon_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => FrostMoon;
-	public override Condition Applies() => new("Conditions.FrostMoon",
-		() => (Condition.InOverworldHeight.IsMet() || Condition.InSkyHeight.IsMet()) && !Main.dayTime && Main.snowMoon);
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.FrostMoon",
+		CommonConditions.Events.FrostMoon.IsActive);
 }
 
 public class FrostLegion_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => FrostLegion;
-	public override Condition Applies() => new("Conditions.FrostLegion",
-		() => Main.invasionType == InvasionID.SnowLegion);
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.FrostLegion",
+		CommonConditions.Events.FrostLegion.IsActive);
 }
 #endregion Invasions
 
@@ -347,7 +347,7 @@ public class FrostLegion_EnvironmentIcon : BestiaryEnvironmentIcon
 public class SlimeRain_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => SlimeRain;
-	public override Condition Applies() => new("Conditions.SlimeRain",
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.SlimeRain",
 		() => Main.slimeRain);
 }
 
@@ -396,14 +396,14 @@ public class Party_EnvironmentIcon : BestiaryEnvironmentIcon
 public class Blizzard_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => Blizzard;
-	public override Condition Applies() => new("Conditions.Blizzard", () =>
-		Condition.InRain.IsMet() && Condition.InSnow.IsMet());
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.Blizzard",
+		CommonConditions.Weather.Blizzard.IsActive);
 }
 
 public class Sandstorm_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => Events.Sandstorm;
-	public override Condition Applies() => new("Conditions.Sandstorm",
+	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.Sandstorm",
 		CommonConditions.Weather.Sandstorm.IsActive);
 }
 #endregion Events

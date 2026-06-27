@@ -124,3 +124,30 @@ Configs: {
 		}
 	}
 }
+
+Conditions: {
+	InForest: In a Forest biome
+	InUndergroundJungle: In an Underground Jungle biome
+	InUndergroundMushroom: In an Underground Mushroom biome
+	InUndergroundSnow: In a Underground Snow biome
+	Glowshroom: In a Surface Mushroom biome
+	CorruptUndergroundDesert: In a Corrupt Underground Desert biome
+	CrimsonUndergroundDesert: In a Crimson Underground Desert biome
+	HallowUndergroundDesert: In a Hallowed Underground Desert biome
+	CorruptDesert: In a Corrupt Desert biome
+	CrimsonDesert: In a Crimson Desert biome
+	HallowDesert: In a Hallowed Desert biome
+	CorruptIce: In a Corrupt Snow biome
+	HallowIce: In a Hallowed Snow biome
+	CrimsonIce: In a Crimson Snow biome
+	Goblins: During a Goblin Invasion event
+	Pirates: During a Pirate Invasion event
+	Martian: During a Martian Madness event
+	OldOnesArmy: During a Old One's Army event
+	PumpkinMoon: During a Pumpkin Moon
+	FrostMoon: During a Frost Moon
+	FrostLegion: During a Frost Legion event
+	SlimeRain: During a Slime Rain
+	Blizzard: During a Blizzard
+	Sandstorm: During a Sandstorm
+}
