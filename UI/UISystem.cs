@@ -26,6 +26,11 @@ public class UISystem : ModSystem
 		}
 	}
 
+    public override void PostSetupContent()
+    {
+		IconsState!.LateInitialize();
+    }
+
 	public override void Unload()
 	{
 		_interface = null;

@@ -22,7 +22,7 @@ public class UIIconGrid : UIElement
 
 	public override void OnInitialize()
 	{
-		foreach (var icon in EnvironmentIconLoader.icons)
+		foreach (var icon in EnvironmentIconLoader.OrderedIcons)
 		{
 			var uiIcon = new UIEnvironmentIcon(icon)
 			{
@@ -39,29 +39,7 @@ public class UIIconGrid : UIElement
 		if (EnvironmentIconsState.Tick >= 10)
 		{
 			EnvironmentIconsState.Tick = 0;
-			var icons = EnvironmentIconLoader.icons;
-			//Grid!.Clear();
-			//foreach (var icon in icons.Where(icon => icon.AppliesToEnvironment().IsMet()))
-			//{
-			//	var uiIcon = new UIEnvironmentIcon(icon)
-			//	{
-			//		Width = { Pixels = 30 },
-			//		Height = { Pixels = 30 },
-			//	};
-			//	Grid.Add(uiIcon);
-			//}
-
-			/*
-			foreach (var icon in icons)
-			{
-				var uiIcon = new UIEnvironmentIcon(icon)
-				{
-					Width = { Pixels = 30 },
-					Height = { Pixels = 30 },
-				};
-				Grid.Add(uiIcon);
-			}
-			*/
+			var icons = EnvironmentIconLoader.OrderedIcons;
 
 			foreach (var icon in Grid._items)
 			{

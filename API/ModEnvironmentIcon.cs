@@ -1,7 +1,9 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent.UI.Elements;
 using Terraria.Localization;
+using Terraria.Map;
 using Terraria.ModLoader;
 using Terraria.UI;
 
@@ -46,4 +48,35 @@ public abstract class ModEnvironmentIcon : ModType, ILocalizedModType
 	/// </summary>
 	/// <returns></returns>
 	public virtual Condition Applies() => new(LocalizedText.Empty, () => false);
+
+	public virtual IEnumerable<Position>? GetConstraints() => null;
+
+    #region Sort Positions
+
+    //public static Position BeforeFirstVanillaLayer => new Before(MapLayerLoader.FirstVanillaLayer);
+    //public static Position AfterLastVanillaLayer => new After(MapLayerLoader.LastVanillaLayer);
+
+    public abstract class Position;
+
+    public sealed class Before : Position
+    {
+        public ModEnvironmentIcon Icon { get; }
+
+        public Before(ModEnvironmentIcon icon)
+        {
+            Icon = icon;
+        }
+    }
+
+    public sealed class After : Position
+    {
+        public ModEnvironmentIcon Icon { get; }
+
+        public After(ModEnvironmentIcon icon)
+        {
+            Icon = icon;
+        }
+    }
+
+    #endregion
 }

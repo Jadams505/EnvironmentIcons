@@ -130,7 +130,11 @@ Conditions: {
 	InUndergroundJungle: In an Underground Jungle biome
 	InUndergroundMushroom: In an Underground Mushroom biome
 	InUndergroundSnow: In a Underground Snow biome
+	UndergroundCorruption: In a Underground Corruption biome
+	UndergroundCrimson: In a Underground Crimson biome
+	UndergroundHallow: In a Underground Hallowed biome
 	Glowshroom: In a Surface Mushroom biome
+	SpiderNest: In a Spider Nest
 	CorruptUndergroundDesert: In a Corrupt Underground Desert biome
 	CrimsonUndergroundDesert: In a Crimson Underground Desert biome
 	HallowUndergroundDesert: In a Hallowed Underground Desert biome

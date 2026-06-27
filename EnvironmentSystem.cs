@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using EnvironmentIcons.API;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -55,6 +56,11 @@ public class EnvironmentSystem : ModSystem
 			}
 		}
 	}
+
+    public override void ResizeArrays()
+    {
+		EnvironmentIconLoader.ResizeArrays();
+    }
 
 	private void Reset()
 	{

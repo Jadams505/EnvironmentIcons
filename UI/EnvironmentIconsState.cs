@@ -1,6 +1,7 @@
 ﻿using EnvironmentIcons.API;
 using EnvironmentIcons.Config;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System.Diagnostics;
 using Terraria.ModLoader.UI.Elements;
 using Terraria.UI;
@@ -31,14 +32,20 @@ public class EnvironmentIconsState : UIState, IConfigurable<ClientConfig>
 			Width = { Percent = 1f },
 			Height = { Percent = 1f },
 			ListPadding = 0,
+			ManualSortMethod = e => { } // hack to preserve add order
 		};
 		Container.Append(Icons);
-
-		foreach (var icon in EnvironmentIconLoader.icons)
-		{
-			Icons.Add(new UIEnvironmentIcon(icon));
-		}
 	}
+
+	// OnInitialize is called too early to populate icons
+	// Call this after content has been initialized. i.e PostSetupContent();
+	public void LateInitialize()
+	{
+        foreach (var icon in EnvironmentIconLoader.OrderedIcons)
+        {
+            Icons!.Add(new UIEnvironmentIcon(icon));
+        }
+    }
 
 	public override void Update(GameTime gameTime)
 	{
@@ -49,7 +56,7 @@ public class EnvironmentIconsState : UIState, IConfigurable<ClientConfig>
 		if (Tick >= 10)
 		{
 			Tick = 0;
-			var icons = EnvironmentIconLoader.icons;
+			var icons = EnvironmentIconLoader.OrderedIcons;
 
 			foreach (var icon in Icons!._items)
 			{
