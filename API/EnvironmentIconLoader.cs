@@ -1,6 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Terraria;
 using Terraria.ModLoader;
+using Terraria.UI;
 
 namespace EnvironmentIcons.API;
 public class EnvironmentIconLoader
@@ -10,15 +12,15 @@ public class EnvironmentIconLoader
 	private static ModEnvironmentIcon[] _orderedIcons = _icons.ToArray();
 	public static IReadOnlyList<ModEnvironmentIcon> OrderedIcons => _orderedIcons;
 
+	public static ModEnvironmentIcon GetIcon(int type)
+	{
+		return _icons[type];
+	}
+
 	internal static int Add(ModEnvironmentIcon icon)
 	{
 		_icons.Add(icon);
 		return IconCount - 1;
-	}
-
-	public static ModEnvironmentIcon? GetIcon(int type)
-	{
-		return type >= 0 && type < IconCount ? _icons[type] : null;
 	}
 
 	internal static void ResizeArrays()
@@ -51,10 +53,35 @@ public class EnvironmentIconLoader
 	internal static string GetDescription(int type)
 	{
 		var icon = GetIcon(type);
-		if (icon is null)
-			return "";
-
 		return icon.Description.Value;
+	}
+
+	internal static UIElement GetIconElement(int type)
+	{
+		var icon = GetIcon(type);
+		return icon.GetIconElement();
+	}
+
+	internal static Condition GetIconCondition(int type)
+	{
+		var icon = GetIcon(type);
+		return icon.Applies();
+	}
+
+	internal static bool IsIconConditionMet(int type)
+	{
+		var condition = GetIconCondition(type);
+		return condition.IsMet();
+	}
+
+	internal static string GetIconTooltip(int type)
+	{
+		var icon = GetIcon(type);
+
+		var name = icon.DisplayName.Value;
+		var description = icon.Description.Value;
+
+		return $"{name}\n{description}";
 	}
 
 	internal static void Unload()

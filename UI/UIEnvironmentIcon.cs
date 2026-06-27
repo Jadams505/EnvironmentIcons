@@ -7,16 +7,16 @@ using Terraria.UI;
 namespace EnvironmentIcons.UI;
 public class UIEnvironmentIcon : UIElement
 {
-	private readonly ModEnvironmentIcon _iconInfo;
+	public int IconType { get; private set; }
 	public bool ShouldBeActive { get; set; }
 
-	public UIEnvironmentIcon(ModEnvironmentIcon icon)
+	public UIEnvironmentIcon(int iconType)
 	{
 		// fixes blurry textures
 		OverrideSamplerState = SamplerState.PointClamp;
 
-		_iconInfo = icon;
-		var element = _iconInfo.GetIconElement();
+		IconType = iconType;
+		var element = EnvironmentIconLoader.GetIconElement(IconType);
 		element.Width = new() { Percent = 1f };
 		element.Height = new() { Percent = 1f };
 		Append(element);
@@ -24,7 +24,7 @@ public class UIEnvironmentIcon : UIElement
 
 	public override void Update(GameTime gameTime)
 	{
-		ShouldBeActive = _iconInfo.Applies().IsMet();
+		ShouldBeActive = EnvironmentIconLoader.IsIconConditionMet(IconType);
 
 		base.Update(gameTime);
 	}
@@ -46,9 +46,8 @@ public class UIEnvironmentIcon : UIElement
 
 		if (IsMouseHovering)
 		{
-			string textValue = _iconInfo.DisplayName.Value;
-            string tooltip = EnvironmentIconLoader.GetDescription(_iconInfo.Type);
-            UICommon.TooltipMouseText(textValue + "\n" + tooltip);
+			var displayText = EnvironmentIconLoader.GetIconTooltip(IconType);
+            UICommon.TooltipMouseText(displayText);
         }
 	}
 

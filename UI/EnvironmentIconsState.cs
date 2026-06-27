@@ -43,7 +43,7 @@ public class EnvironmentIconsState : UIState, IConfigurable<ClientConfig>
 	{
         foreach (var icon in EnvironmentIconLoader.OrderedIcons)
         {
-            Icons!.Add(new UIEnvironmentIcon(icon));
+            Icons!.Add(new UIEnvironmentIcon(icon.Type));
         }
     }
 
