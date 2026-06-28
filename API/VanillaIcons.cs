@@ -1,17 +1,16 @@
-﻿using Terraria;
+﻿using System.Collections.Generic;
+using Terraria;
 using Terraria.GameContent.Bestiary;
-using Terraria.GameContent.Events;
+using Terraria.GameContent.RGB;
 using Terraria.ID;
 using Terraria.Localization;
+using Terraria.ModLoader;
 using Terraria.UI;
 using static Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes;
 using static Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Events;
-using Events = Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Events;
 using static Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Invasions;
 using static Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times;
-using Terraria.GameContent.RGB;
-using System.Collections.Generic;
-using Terraria.ModLoader;
+using Events = Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Events;
 
 namespace EnvironmentIcons.API;
 
@@ -562,4 +561,12 @@ public abstract class BestiaryEnvironmentIcon : ModEnvironmentIcon
 	public override LocalizedText DisplayName => Language.GetText(InfoProvider.GetDisplayNameKey());
 	public override LocalizedText Description => Applies().Description;
 	public override UIElement GetIconElement() => InfoProvider.GetFilterImage();
+}
+
+public abstract class ModBiomeEnvironmentIcon : BestiaryEnvironmentIcon
+{
+	protected abstract ModBiome Biome { get; }
+	protected override IFilterInfoProvider InfoProvider => Biome.ModBiomeBestiaryInfoElement;
+
+	public bool IsBiomeActive() => Biome.IsBiomeActive(Main.LocalPlayer);
 }
