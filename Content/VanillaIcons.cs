@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using EnvironmentIcons.API;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.RGB;
@@ -12,10 +13,10 @@ using static Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonT
 using static Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times;
 using Events = Terraria.GameContent.Bestiary.BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Events;
 
-namespace EnvironmentIcons.API;
+namespace EnvironmentIcons.Content;
 
 #region Biomes
-public class CrimsonEnvironmentIcon : BestiaryEnvironmentIcon
+public class Crimson_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => TheCrimson;
 
@@ -28,7 +29,7 @@ public class CrimsonEnvironmentIcon : BestiaryEnvironmentIcon
 		[new After(ModContent.GetInstance<CorruptUndergroundDesert_EnvironmentIcon>())];
 }
 
-public class CorruptionEnvironmentIcon : BestiaryEnvironmentIcon
+public class Corruption_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => TheCorruption;
 
@@ -38,7 +39,7 @@ public class CorruptionEnvironmentIcon : BestiaryEnvironmentIcon
 		[new After(ModContent.GetInstance<Sky_EnvironmentIcon>())];
 }
 
-public class SurfaceEnvironmentIcon : BestiaryEnvironmentIcon
+public class Surface_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => Surface;
 	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.InForest", () => Main.LocalPlayer.ZoneForest);
@@ -47,7 +48,7 @@ public class SurfaceEnvironmentIcon : BestiaryEnvironmentIcon
 		[new Before(ModContent.GetInstance<DayTime_EnvironmentIcon>())];
 }
 
-public class GraveyardEnvironmentIcon : BestiaryEnvironmentIcon
+public class Graveyard_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => Graveyard;
 	public override Condition Applies() => Condition.InGraveyard;
@@ -56,7 +57,7 @@ public class GraveyardEnvironmentIcon : BestiaryEnvironmentIcon
 		[new After(ModContent.GetInstance<BloodMoon_EnvironmentIcon>())];
 }
 
-public class UndergroundJungleEnvironmentIcon : BestiaryEnvironmentIcon
+public class UndergroundJungle_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => UndergroundJungle;
 
@@ -67,7 +68,7 @@ public class UndergroundJungleEnvironmentIcon : BestiaryEnvironmentIcon
 		[new After(ModContent.GetInstance<Jungle_EnvironmentIcon>())];
 }
 
-public class UnderworldEnvironmentIcon : BestiaryEnvironmentIcon
+public class Underworld_EnvironmentIcon : BestiaryEnvironmentIcon
 {
 	protected override IFilterInfoProvider InfoProvider => TheUnderworld;
 	public override Condition Applies() => Condition.InUnderworld; 
@@ -88,7 +89,7 @@ public class Underground_EnvironmentIcon : BestiaryEnvironmentIcon
 	protected override IFilterInfoProvider InfoProvider => Underground;
 	public override Condition Applies() => Condition.InDirtLayerHeight;
 	public override IEnumerable<Position>? GetConstraints() =>
-		[new After(ModContent.GetInstance<GraveyardEnvironmentIcon>())];
+		[new After(ModContent.GetInstance<Graveyard_EnvironmentIcon>())];
 }
 
 public class Hallow_EnvironmentIcon : BestiaryEnvironmentIcon
@@ -179,7 +180,7 @@ public class Meteor_EnvironmentIcon : BestiaryEnvironmentIcon
 	protected override IFilterInfoProvider InfoProvider => Meteor;
 	public override Condition Applies() => Condition.InMeteor;
 	public override IEnumerable<Position>? GetConstraints() =>
-		[new After(ModContent.GetInstance<UndergroundJungleEnvironmentIcon>())];
+		[new After(ModContent.GetInstance<UndergroundJungle_EnvironmentIcon>())];
 }
 
 public class Oasis_EnvironmentIcon : BestiaryEnvironmentIcon
@@ -287,7 +288,7 @@ public class UndergroundCorruption_EnvironmentIcon : BestiaryEnvironmentIcon
 	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.UndergroundCorruption",
 		CommonConditions.UndergroundBiome.Corrupt.IsActive);
 	public override IEnumerable<Position>? GetConstraints() =>
-		[new After(ModContent.GetInstance<CorruptionEnvironmentIcon>())];
+		[new After(ModContent.GetInstance<Corruption_EnvironmentIcon>())];
 }
 
 public class UndergroundCrimson_EnvironmentIcon : BestiaryEnvironmentIcon
@@ -296,7 +297,7 @@ public class UndergroundCrimson_EnvironmentIcon : BestiaryEnvironmentIcon
 	public override Condition Applies() => new($"{EnvironmentIcons.ConditionLocalizationPath}.UndergroundCrimson",
 		CommonConditions.UndergroundBiome.Crimson.IsActive);
 	public override IEnumerable<Position>? GetConstraints() =>
-		[new After(ModContent.GetInstance<CrimsonEnvironmentIcon>())];
+		[new After(ModContent.GetInstance<Crimson_EnvironmentIcon>())];
 }
 
 public class UndergroundHallow_EnvironmentIcon : BestiaryEnvironmentIcon
@@ -348,7 +349,7 @@ public class Sky_EnvironmentIcon : BestiaryEnvironmentIcon
 	protected override IFilterInfoProvider InfoProvider => Sky;
 	public override Condition Applies() => Condition.InSkyHeight;
 	public override IEnumerable<Position>? GetConstraints() =>
-		[new After(ModContent.GetInstance<UnderworldEnvironmentIcon>())];
+		[new After(ModContent.GetInstance<Underworld_EnvironmentIcon>())];
 }
 
 public class NebulaPillar_EnvironmentIcon : BestiaryEnvironmentIcon
@@ -390,7 +391,7 @@ public class DayTime_EnvironmentIcon : BestiaryEnvironmentIcon
 	protected override IFilterInfoProvider InfoProvider => DayTime;
 	public override Condition Applies() => Condition.TimeDay;
 	public override IEnumerable<Position>? GetConstraints() =>
-		[new After(ModContent.GetInstance<SurfaceEnvironmentIcon>())];
+		[new After(ModContent.GetInstance<Surface_EnvironmentIcon>())];
 }
 
 public class NightTime_EnvironmentIcon : BestiaryEnvironmentIcon
@@ -553,20 +554,3 @@ public class Sandstorm_EnvironmentIcon : BestiaryEnvironmentIcon
 		[new After(ModContent.GetInstance<UndergroundDesert_EnvironmentIcon>())];
 }
 #endregion Events
-
-public abstract class BestiaryEnvironmentIcon : ModEnvironmentIcon
-{
-	protected abstract IFilterInfoProvider InfoProvider { get; }
-
-	public override LocalizedText DisplayName => Language.GetText(InfoProvider.GetDisplayNameKey());
-	public override LocalizedText Description => Applies().Description;
-	public override UIElement GetIconElement() => InfoProvider.GetFilterImage();
-}
-
-public abstract class ModBiomeEnvironmentIcon : BestiaryEnvironmentIcon
-{
-	protected abstract ModBiome Biome { get; }
-	protected override IFilterInfoProvider InfoProvider => Biome.ModBiomeBestiaryInfoElement;
-
-	public bool IsBiomeActive() => Biome.IsBiomeActive(Main.LocalPlayer);
-}
