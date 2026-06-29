@@ -14,6 +14,7 @@ public class ClientConfig : ModConfig
 	public PanelSettings DefaultPanelSettings = new()
 	{
         Enabled = true,
+		ShowBackground = true,
         Left = 0.6f,
         Width = 0.15f,
         Height = 0.01f,

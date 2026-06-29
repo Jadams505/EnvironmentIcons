@@ -21,9 +21,12 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 	private bool _enabled;
 	public bool Enabled => _enabled;
 
-	public bool ShowBackground { get; set; }
-
+	// This value gets set by the config
+	public bool ShowBackground { get; private set; }
+	
 	public Vector2 ResizeFactor { get; set; } = new(float.BitIncrement(0), float.BitIncrement(0));
+	public Vector2 ResizeBounds { get; set; } = new(30, 30);
+
 
 	private Vector2 _lastMousePercent;
 	protected Vector2 LastMousePercent
@@ -37,7 +40,7 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 
 	public override void OnInitialize()
 	{
-
+		PaddingBottom = PaddingTop = PaddingRight = PaddingLeft = 0;
 	}
 
 	public override void Update(GameTime gameTime)
@@ -169,11 +172,14 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 
 	private void ForceToResizeFactor()
 	{
-        var factorWidth = (int)Math.Round(Width.Percent / ResizeFactor.X);
-        Width.Percent = factorWidth * ResizeFactor.X;
-        var factorHeight = (int)Math.Round(Height.Percent / ResizeFactor.Y);
-        Height.Percent = factorHeight * ResizeFactor.Y;
-    }
+		var parentDims = Parent.GetDimensions();
+		Vector2 resizeFactor = ResizeBounds / new Vector2(parentDims.Width, parentDims.Height);
+
+		var factorWidth = (int)Math.Round((Width.Percent) / resizeFactor.X);
+		var factorHeight = (int)Math.Round((Height.Percent) / resizeFactor.Y);
+		Width.Percent = factorWidth * resizeFactor.X;
+		Height.Percent = factorHeight * resizeFactor.Y;
+	}
 
 	private void ForceOnScreen(float newX, float newY)
 	{
@@ -189,22 +195,18 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 	private CalculatedStyle ResizingBounds()
 	{
 		var dim = GetDimensions();
-		float percentBounds = 0.1f;
-		float minSize = 30f;
-		float size = minSize;
 		return new()
 		{
-			X = dim.X + dim.Width - size,
-			Y = dim.Y + dim.Height - size,
-			Width = size,
-			Height = size
+			X = dim.X + dim.Width - ResizeBounds.X,
+			Y = dim.Y + dim.Height - ResizeBounds.Y,
+			Width = ResizeBounds.X,
+			Height = ResizeBounds.Y
 		};
 	}
 
 	protected bool InResizingRegion(Vector2 pos)
 	{
 		var dim = ResizingBounds();
-		float percentBounds = 0.1f;
 		if (pos.X >= dim.X && pos.X <= dim.X + dim.Width &&
 			pos.Y >= dim.Y && pos.Y <= dim.Y + dim.Height)
 		{
@@ -216,13 +218,9 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 	public virtual void GetConfigSettings(ClientConfig config)
 	{
 		var options = config.GetCurrentSettings();
-		PaddingLeft = options.Padding.Left;
-		PaddingBottom = options.Padding.Bottom;
-		PaddingRight = options.Padding.Right;
-		PaddingTop = options.Padding.Top;
 
-		MinWidth.Pixels = options.Padding.Left + 30 + options.Padding.Right;
-		MinHeight.Pixels = options.Padding.Top + 30 + options.Padding.Bottom;
+		MinWidth.Pixels = ResizeBounds.X;
+		MinHeight.Pixels = ResizeBounds.Y;
 
 		_locked = options.LockPosition;
 		_enabled = options.Enabled;

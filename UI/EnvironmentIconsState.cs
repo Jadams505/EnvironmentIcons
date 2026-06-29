@@ -9,6 +9,7 @@ using Terraria.UI;
 namespace EnvironmentIcons.UI;
 public class EnvironmentIconsState : UIState, IConfigurable<ClientConfig>
 {
+	public const int IconSize = 30;
 	public UIDraggableContainer? Container { get; private set; }
 	public UIGrid? Icons { get; private set; }
 	public static int Tick { get; internal set; } = 0;
@@ -18,12 +19,13 @@ public class EnvironmentIconsState : UIState, IConfigurable<ClientConfig>
 		var config = ClientConfig.Instance.GetCurrentSettings();
 		Container = new()
 		{
+			// All these setting get set internally by the container itself using the config
 			Top = { Percent = config.Top },
 			Left = { Percent = config.Left },
 			Width = { Percent = config.Width },
 			Height = { Percent = config.Height },
-			MinWidth = { Pixels = 24 + 30 },
-			MinHeight = { Pixels = 24 + 30 },
+			MinWidth = { Pixels = 24 + IconSize },
+			MinHeight = { Pixels = 24 + IconSize },
 		};
 		Append(Container);
 
@@ -64,8 +66,8 @@ public class EnvironmentIconsState : UIState, IConfigurable<ClientConfig>
 
 				if (envIcon.ShouldBeActive)
 				{
-					envIcon.Width.Set(30, 0);
-					envIcon.Height.Set(30, 0);
+					envIcon.Width.Set(IconSize, 0);
+					envIcon.Height.Set(IconSize, 0);
 				}
 				else
 				{
@@ -76,10 +78,11 @@ public class EnvironmentIconsState : UIState, IConfigurable<ClientConfig>
 		}
 
 		var dims = GetDimensions();
-		var percentY = 30 / dims.Height;
-		var percentX = 30 / dims.Width;
+		var percentY = IconSize / dims.Height;
+		var percentX = IconSize / dims.Width;
 
 		Container.ResizeFactor = new(percentX, percentY);
+		Container.ResizeBounds = new(IconSize, IconSize);
 
 		base.Update(gameTime);
 	}

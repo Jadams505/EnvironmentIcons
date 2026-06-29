@@ -53,9 +53,6 @@ public abstract class ModEnvironmentIcon : ModType, ILocalizedModType
 
     #region Sort Positions
 
-    //public static Position BeforeFirstVanillaLayer => new Before(MapLayerLoader.FirstVanillaLayer);
-    //public static Position AfterLastVanillaLayer => new After(MapLayerLoader.LastVanillaLayer);
-
     public abstract class Position;
 
     public sealed class Before : Position

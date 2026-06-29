@@ -7,7 +7,7 @@ namespace EnvironmentIcons.Config;
 
 public class PanelSettings
 {
-	[DefaultValue(false)]
+	[DefaultValue(true)]
 	public bool ShowBackground;
 
 	[DefaultValue(false)]
@@ -25,14 +25,6 @@ public class PanelSettings
 	[Range(0f, 1f)]
 	public float Height;
 
-	public Padding Padding = new()
-	{
-		Top = 0,
-		Left = 0,
-		Right = 0,
-		Bottom = 0,
-	};
-
 	public override bool Equals(object? obj)
 	{
 		return obj is PanelSettings settings &&
@@ -42,12 +34,11 @@ public class PanelSettings
 			   Top == settings.Top &&
 			   Left == settings.Left &&
 			   Width == settings.Width &&
-			   Height == settings.Height &&
-			   EqualityComparer<Padding>.Default.Equals(Padding, settings.Padding);
+			   Height == settings.Height;
 	}
 
 	public override int GetHashCode()
 	{
-		return HashCode.Combine(ShowBackground, LockPosition, Enabled, Top, Left, Padding);
+		return HashCode.Combine(ShowBackground, LockPosition, Enabled, Top, Left);
 	}
 }
