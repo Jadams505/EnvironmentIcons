@@ -1,1 +1,5 @@
-Modify this file with a description of your mod.
+Environment Icons adds a draggable UI panel that displays icons for your current environmental conditions. Icons automatically appear for active biomes, time of day, weather, events, and other applicable conditions. Hover over an icon to view more information.
+
+The mod includes all vanilla icons from the Bestiary and provides an API that allows other mods to add their own icons.
+
+Github: https://github.com/Jadams505/EnvironmentIcons

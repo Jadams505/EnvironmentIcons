@@ -1,4 +1,6 @@
 displayName = Environment Icons
 author = Jadams
-version = 0.1
+version = 1.0.0
 side = Client
+homepage = https://github.com/Jadams505/EnvironmentIcons
+buildIgnore = *.xcf
