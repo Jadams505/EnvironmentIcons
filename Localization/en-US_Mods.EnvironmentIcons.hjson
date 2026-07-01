@@ -9,12 +9,16 @@ Configs: {
 
 		PanelConfigurations: {
 			Label: Panel Configurations
-			Tooltip: ""
+			Tooltip: 
+			'''
+			Use this to create conditional overrides for how the UI should be configured 
+			based on conditions like if the inventory is open or the minimap is displayed.
+			'''
 		}
 
 		DefaultPanelSettings: {
 			Label: Default Panel Settings
-			Tooltip: ""
+			Tooltip: The default configuration that will be used if no override conditions apply
 		}
 	}
 
@@ -23,81 +27,37 @@ Configs: {
 
 		ShowBackground: {
 			Label: Show Background
-			Tooltip: ""
+			Tooltip: Whether to show the blue panel background
 		}
 
 		LockPosition: {
 			Label: Lock Position
-			Tooltip: ""
-		}
-
-		Padding: {
-			Label: Padding
-			Tooltip: ""
-		}
-
-		PositionX: {
-			Label: Position X
-			Tooltip: ""
-		}
-
-		PositionY: {
-			Label: Position Y
-			Tooltip: ""
+			Tooltip: Whether or not the UI can be moved. Note a locked panel can still be resized.
 		}
 
 		Width: {
 			Label: Width
-			Tooltip: ""
+			Tooltip: Sets the horizontal size of the UI as a percentage of the screen width (0 = 0%, 1 = 100%)
 		}
 
 		Height: {
 			Label: Height
-			Tooltip: ""
+			Tooltip: Sets the vertical size of the UI as a percentage of the screen height (0 = 0%, 1 = 100%)
 		}
 
 		Enabled: {
 			Label: Enabled
-			Tooltip: ""
+			Tooltip: Whether or not to show the UI
 		}
 
 		Top: {
 			Label: Top
-			Tooltip: ""
+			Tooltip: Sets the vertical position of the UI as a percentage of the screen height (0 = top, 1 = bottom)
 		}
 
 		Left: {
 			Label: Left
-			Tooltip: ""
-		}
-
-		ResizeSize: {
-			Label: Resize Size
-			Tooltip: ""
-		}
-	}
-
-	Padding: {
-		Tooltip: ""
-
-		Top: {
-			Label: Top
-			Tooltip: ""
-		}
-
-		Bottom: {
-			Label: Bottom
-			Tooltip: ""
-		}
-
-		Left: {
-			Label: Left
-			Tooltip: ""
-		}
-
-		Right: {
-			Label: Right
-			Tooltip: ""
+			Tooltip: Sets the horizontal position of the housing icon as a percentage of the screen width (0 = left, 1 = right)
 		}
 	}
 
