@@ -27,12 +27,12 @@ public class EnvironmentIconLoader
 	{
 		int slots = 1;
 		var sortingSlots = new List<ModEnvironmentIcon>[slots];
-        for (int i = 0; i < sortingSlots.Length; ++i)
-            sortingSlots[i] = [];
+		for (int i = 0; i < sortingSlots.Length; ++i)
+			sortingSlots[i] = [];
 
 		sortingSlots[0].AddRange(_icons);
 
-        List<ModEnvironmentIcon> sortedLayers = [];
+		List<ModEnvironmentIcon> sortedLayers = [];
 
 		for (int i = 0; i < slots; ++i)
 		{
@@ -45,7 +45,7 @@ public class EnvironmentIconLoader
 			{
 				sortedLayers.Add(icon);
 			}
-        }
+		}
 
 		_orderedIcons = sortedLayers.ToArray();
 	}

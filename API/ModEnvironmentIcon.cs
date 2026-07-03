@@ -50,29 +50,29 @@ public abstract class ModEnvironmentIcon : ModType, ILocalizedModType
 
 	public virtual IEnumerable<Position>? GetConstraints() => null;
 
-    #region Sort Positions
+	#region Sort Positions
 
-    public abstract class Position;
+	public abstract class Position;
 
-    public sealed class Before : Position
-    {
-        public ModEnvironmentIcon Icon { get; }
+	public sealed class Before : Position
+	{
+		public ModEnvironmentIcon Icon { get; }
 
-        public Before(ModEnvironmentIcon icon)
-        {
-            Icon = icon;
-        }
-    }
+		public Before(ModEnvironmentIcon icon)
+		{
+			Icon = icon;
+		}
+	}
 
-    public sealed class After : Position
-    {
-        public ModEnvironmentIcon Icon { get; }
+	public sealed class After : Position
+	{
+		public ModEnvironmentIcon Icon { get; }
 
-        public After(ModEnvironmentIcon icon)
-        {
-            Icon = icon;
-        }
-    }
+		public After(ModEnvironmentIcon icon)
+		{
+			Icon = icon;
+		}
+	}
 
-    #endregion
+	#endregion
 }

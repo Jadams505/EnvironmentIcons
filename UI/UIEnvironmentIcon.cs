@@ -26,10 +26,10 @@ public class UIEnvironmentIcon : UIElement
 		base.Update(gameTime);
 	}
 
-    public override void LeftClick(UIMouseEvent evt)
-    {
-        base.LeftClick(evt);
-    }
+	public override void LeftClick(UIMouseEvent evt)
+	{
+		base.LeftClick(evt);
+	}
 
 	public override void Draw(SpriteBatch spriteBatch)
 	{
@@ -45,8 +45,8 @@ public class UIEnvironmentIcon : UIElement
 		if (IsMouseHovering)
 		{
 			var displayText = EnvironmentIconLoader.GetIconTooltip(IconType);
-            UICommon.TooltipMouseText(displayText);
-        }
+			UICommon.TooltipMouseText(displayText);
+		}
 	}
 
 	protected override void DrawChildren(SpriteBatch spriteBatch)

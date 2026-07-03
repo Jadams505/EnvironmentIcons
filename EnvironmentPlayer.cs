@@ -5,8 +5,8 @@ namespace EnvironmentIcons;
 
 public class EnvironmentPlayer : ModPlayer
 {
-    public override void PreSavePlayer()
-    {
-        ClientConfig.Instance.SaveChanges(broadcast: false);
-    }
+	public override void PreSavePlayer()
+	{
+		ClientConfig.Instance.SaveChanges(broadcast: false);
+	}
 }

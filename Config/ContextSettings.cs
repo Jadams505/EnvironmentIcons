@@ -6,27 +6,27 @@ namespace EnvironmentIcons.Config;
 
 public sealed class ContextSettings
 {
-    [DefaultValue(false)]
+	[DefaultValue(false)]
 	public bool MiniMapShowing;
 
-    [DefaultValue(false)]
+	[DefaultValue(false)]
 	public bool InventoryOpen;
 
-    public bool Applies()
-    {
-        return MiniMapShowing == (Main.mapStyle == 1) &&
-            InventoryOpen == Main.playerInventory;
-    }
+	public bool Applies()
+	{
+		return MiniMapShowing == (Main.mapStyle == 1) &&
+			InventoryOpen == Main.playerInventory;
+	}
 
-    public override bool Equals(object? obj)
-    {
-        return obj is ContextSettings settings &&
-               MiniMapShowing == settings.MiniMapShowing &&
-               InventoryOpen == settings.InventoryOpen;
-    }
+	public override bool Equals(object? obj)
+	{
+		return obj is ContextSettings settings &&
+			   MiniMapShowing == settings.MiniMapShowing &&
+			   InventoryOpen == settings.InventoryOpen;
+	}
 
-    public override int GetHashCode()
-    {
-        return HashCode.Combine(MiniMapShowing, InventoryOpen);
-    }
+	public override int GetHashCode()
+	{
+		return HashCode.Combine(MiniMapShowing, InventoryOpen);
+	}
 }

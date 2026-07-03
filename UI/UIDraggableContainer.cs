@@ -102,7 +102,7 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 		var localMousePercent = Main.MouseScreen / Parent.GetDimensions().ToRectangle().Size();
 		LastMousePercent = localMousePercent;
 
-        if (!Locked)
+		if (!Locked)
 		{
 			Main.LocalPlayer.mouseInterface = true;
 
@@ -124,9 +124,9 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 		_dragging = false;
 		_resizing = false;
 
-        ForceToResizeFactor();
+		ForceToResizeFactor();
 
-        base.LeftMouseUp(evt);
+		base.LeftMouseUp(evt);
 	}
 
 	protected virtual void Drag()
@@ -137,9 +137,9 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 			var selfDim = GetDimensions().ToRectangle();
 			Vector2 currentMousePercent = Main.MouseScreen / parentDim.Size();
 			currentMousePercent.X = Math.Clamp(currentMousePercent.X, 0, 1f);
-            currentMousePercent.Y = Math.Clamp(currentMousePercent.Y, 0, 1f);
+			currentMousePercent.Y = Math.Clamp(currentMousePercent.Y, 0, 1f);
 
-            Vector2 delta = currentMousePercent - LastMousePercent;
+			Vector2 delta = currentMousePercent - LastMousePercent;
 			float newX = Left.Percent + delta.X;
 			float newY = Top.Percent + delta.Y;
 			ForceOnScreen(newX, newY);
@@ -184,14 +184,14 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 	private void ForceOnScreen(float newX, float newY)
 	{
 		Recalculate(); // Do I need this? Seems to fix issues with UI position when first loading a world
-        var parentDim = Parent.GetDimensions().ToRectangle();
-        var selfDim = GetDimensions().ToRectangle();
+		var parentDim = Parent.GetDimensions().ToRectangle();
+		var selfDim = GetDimensions().ToRectangle();
 
-        newX = Math.Clamp(newX, 0, 1f - ((float)selfDim.Width / parentDim.Width));
-        newY = Math.Clamp(newY, 0, 1f - ((float)selfDim.Height / parentDim.Height));
-        Left.Set(0, newX);
-        Top.Set(0, newY);
-    }
+		newX = Math.Clamp(newX, 0, 1f - ((float)selfDim.Width / parentDim.Width));
+		newY = Math.Clamp(newY, 0, 1f - ((float)selfDim.Height / parentDim.Height));
+		Left.Set(0, newX);
+		Top.Set(0, newY);
+	}
 
 	private CalculatedStyle ResizingBounds()
 	{

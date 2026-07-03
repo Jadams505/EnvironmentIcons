@@ -57,10 +57,10 @@ public class EnvironmentSystem : ModSystem
 		}
 	}
 
-    public override void ResizeArrays()
-    {
+	public override void ResizeArrays()
+	{
 		EnvironmentIconLoader.ResizeArrays();
-    }
+	}
 
 	private void Reset()
 	{
