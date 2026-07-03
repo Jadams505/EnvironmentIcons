@@ -26,6 +26,7 @@ public class PanelSettings
 	public float Height;
 
 	[DefaultValue(0)]
+	[Range(0, 600)]
 	public int UpdateDelay;
 
 	public override bool Equals(object? obj)

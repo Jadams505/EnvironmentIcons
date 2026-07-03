@@ -35,7 +35,6 @@ public class UISystem : ModSystem
 	{
 		_interface = null;
 		IconsState = null;
-		FirstUpdate = false;
 	}
 
 	public override void UpdateUI(GameTime gameTime)
