@@ -8,7 +8,6 @@ namespace EnvironmentIcons.UI;
 public class UIEnvironmentIcon : UIElement
 {
 	public int IconType { get; private set; }
-	public bool ShouldBeActive { get; set; }
 
 	public UIEnvironmentIcon(int iconType)
 	{
@@ -24,8 +23,6 @@ public class UIEnvironmentIcon : UIElement
 
 	public override void Update(GameTime gameTime)
 	{
-		ShouldBeActive = EnvironmentIconLoader.IsIconConditionMet(IconType);
-
 		base.Update(gameTime);
 	}
 
@@ -36,7 +33,8 @@ public class UIEnvironmentIcon : UIElement
 
 	public override void Draw(SpriteBatch spriteBatch)
 	{
-		if (ShouldBeActive)
+		var dimensions = GetDimensions();
+		if (dimensions.Width > 0 && dimensions.Height > 0)
 			base.Draw(spriteBatch);
 	}
 

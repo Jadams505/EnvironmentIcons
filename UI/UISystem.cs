@@ -26,26 +26,31 @@ public class UISystem : ModSystem
 		}
 	}
 
-    public override void PostSetupContent()
-    {
+	public override void PostSetupContent()
+	{
 		IconsState!.LateInitialize();
-    }
+	}
 
 	public override void Unload()
 	{
 		_interface = null;
 		IconsState = null;
+		FirstUpdate = false;
 	}
 
 	public override void UpdateUI(GameTime gameTime)
 	{
+		// This fixses issues with the UI updating before the screen dimesions are set properly
+		if (!Main.LocalPlayer.active)
+			return;
+
 		var config = ClientConfig.Instance;
 
 		if (IsVisible && (!Main.hideUI || Main.mapFullscreen))
 		{
-			IconsState!.GetConfigSettings(config);
+			IconsState!.GetConfigSettingsFrom(config);
 			_interface?.Update(gameTime);
-			IconsState.SetConfigSettings(config);
+			IconsState.ApplyConfigSettingsTo(config);
 		}
 		IsVisible = false;
 		

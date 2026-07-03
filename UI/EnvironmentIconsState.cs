@@ -1,8 +1,6 @@
 ﻿using EnvironmentIcons.API;
 using EnvironmentIcons.Config;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System.Diagnostics;
 using Terraria.ModLoader.UI.Elements;
 using Terraria.UI;
 
@@ -12,7 +10,20 @@ public class EnvironmentIconsState : UIState, IConfigurable<ClientConfig>
 	public const int IconSize = 30;
 	public UIDraggableContainer? Container { get; private set; }
 	public UIGrid? Icons { get; private set; }
-	public static int Tick { get; internal set; } = 0;
+	public int Tick { get; internal set; } = 0;
+
+	private int _updateDelay;
+	public int UpdateDelay
+	{
+		get => _updateDelay;
+		private set
+		{
+			// if the delay changes reset the tick count too
+			if (_updateDelay != value)
+				Tick = 0;
+			_updateDelay = value;
+		}
+	}
 
 	public override void OnInitialize()
 	{
@@ -43,57 +54,59 @@ public class EnvironmentIconsState : UIState, IConfigurable<ClientConfig>
 	// Call this after content has been initialized. i.e PostSetupContent();
 	public void LateInitialize()
 	{
-        foreach (var icon in EnvironmentIconLoader.OrderedIcons)
-        {
-            Icons!.Add(new UIEnvironmentIcon(icon.Type));
-        }
-    }
+		foreach (var icon in EnvironmentIconLoader.OrderedIcons)
+		{
+			Icons!.Add(new UIEnvironmentIcon(icon.Type));
+		}
+	}
 
 	public override void Update(GameTime gameTime)
 	{
-		Debug.Assert(Container is not null);
-
 		Tick++;
-
-		if (Tick >= 10)
+		if (Tick >= UpdateDelay)
 		{
 			Tick = 0;
-			var icons = EnvironmentIconLoader.OrderedIcons;
-
-			foreach (var icon in Icons!._items)
-			{
-				if (icon is not UIEnvironmentIcon envIcon) continue;
-
-				if (envIcon.ShouldBeActive)
-				{
-					envIcon.Width.Set(IconSize, 0);
-					envIcon.Height.Set(IconSize, 0);
-				}
-				else
-				{
-					envIcon.Width.Set(0, 0);
-					envIcon.Height.Set(0, 0);
-				}
-			}
+			UpdateIcons();
 		}
 
 		var dims = GetDimensions();
 		var percentY = IconSize / dims.Height;
 		var percentX = IconSize / dims.Width;
 
-		Container.ResizeFactor = new(percentX, percentY);
+		Container!.ResizeFactor = new(percentX, percentY);
 		Container.ResizeBounds = new(IconSize, IconSize);
-
+		
 		base.Update(gameTime);
 	}
 
-    public void GetConfigSettings(ClientConfig config)
-    {
-		Container!.GetConfigSettings(config);
-    }
+	public void UpdateIcons()
+	{
+		foreach (var icon in Icons!._items)
+		{
+			if (icon is not UIEnvironmentIcon envIcon) continue;
 
-    public void SetConfigSettings(ClientConfig config)
-    {
-		Container!.SetConfigSettings(config);
+			var shouldBeActive = EnvironmentIconLoader.IsIconConditionMet(envIcon.IconType);
+			if (shouldBeActive)
+			{
+				envIcon.Width.Set(IconSize, 0);
+				envIcon.Height.Set(IconSize, 0);
+			}
+			else
+			{
+				envIcon.Width.Set(0, 0);
+				envIcon.Height.Set(0, 0);
+			}
+		}
+	}
+
+	public virtual void GetConfigSettingsFrom(ClientConfig config)
+	{
+		Container!.GetConfigSettingsFrom(config);
+		UpdateDelay = config.GetCurrentSettings().UpdateDelay;
+	}
+
+	public virtual void ApplyConfigSettingsTo(ClientConfig config)
+	{
+		Container!.ApplyConfigSettingsTo(config);
 	}
 }

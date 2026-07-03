@@ -183,6 +183,7 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 
 	private void ForceOnScreen(float newX, float newY)
 	{
+		Recalculate(); // Do I need this? Seems to fix issues with UI position when first loading a world
         var parentDim = Parent.GetDimensions().ToRectangle();
         var selfDim = GetDimensions().ToRectangle();
 
@@ -215,7 +216,7 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 		return false;
 	}
 
-	public virtual void GetConfigSettings(ClientConfig config)
+	public virtual void GetConfigSettingsFrom(ClientConfig config)
 	{
 		var options = config.GetCurrentSettings();
 
@@ -233,7 +234,7 @@ public class UIDraggableContainer : UIPanel, IConfigurable<ClientConfig>
 		Height.Percent = options.Height;
 	}
 
-	public virtual void SetConfigSettings(ClientConfig config)
+	public virtual void ApplyConfigSettingsTo(ClientConfig config)
 	{
 		var options = config.GetCurrentSettings();
 		options.Top = Top.Percent;

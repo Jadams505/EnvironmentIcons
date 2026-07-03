@@ -25,6 +25,9 @@ public class PanelSettings
 	[Range(0f, 1f)]
 	public float Height;
 
+	[DefaultValue(0)]
+	public int UpdateDelay;
+
 	public override bool Equals(object? obj)
 	{
 		return obj is PanelSettings settings &&
@@ -34,6 +37,7 @@ public class PanelSettings
 			   Top == settings.Top &&
 			   Left == settings.Left &&
 			   Width == settings.Width &&
+			   UpdateDelay == settings.UpdateDelay &&
 			   Height == settings.Height;
 	}
 

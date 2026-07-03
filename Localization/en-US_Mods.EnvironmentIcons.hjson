@@ -9,11 +9,11 @@ Configs: {
 
 		PanelConfigurations: {
 			Label: Panel Configurations
-			Tooltip: 
-			'''
-			Use this to create conditional overrides for how the UI should be configured 
-			based on conditions like if the inventory is open or the minimap is displayed.
-			'''
+			Tooltip:
+				'''
+				Use this to create conditional overrides for how the UI should be configured 
+				based on conditions like if the inventory is open or the minimap is displayed.
+				'''
 		}
 
 		DefaultPanelSettings: {
@@ -58,6 +58,15 @@ Configs: {
 		Left: {
 			Label: Left
 			Tooltip: Sets the horizontal position of the housing icon as a percentage of the screen width (0 = left, 1 = right)
+		}
+
+		UpdateDelay: {
+			Label: Update Delay
+			Tooltip:
+				'''
+				The amount of time in ticks to wait before updating the UI.
+				Increasing this number may improve performance.
+				'''
 		}
 	}
 
