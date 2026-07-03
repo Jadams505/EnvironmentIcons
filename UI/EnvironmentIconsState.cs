@@ -86,6 +86,7 @@ public class EnvironmentIconsState : UIState, IConfigurable<ClientConfig>
 			if (icon is not UIEnvironmentIcon envIcon) continue;
 
 			var shouldBeActive = EnvironmentIconLoader.IsIconConditionMet(envIcon.IconType);
+
 			if (shouldBeActive)
 			{
 				envIcon.Width.Set(IconSize, 0);

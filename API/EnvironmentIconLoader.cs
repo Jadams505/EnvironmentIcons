@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 
@@ -25,20 +26,21 @@ public class EnvironmentIconLoader
 
 		try
 		{
-			return icon.GetIconElement();
+			return icon?.GetIconElement() ?? new();
 		}
 		catch (Exception ex)
 		{
 			throw new EnvironmentIconException($"Bad data supplied by: {icon.FullName}", ex);
 		}
 	}
+
 	public static Condition GetIconCondition(int type)
 	{
 		var icon = GetIcon(type);
 
 		try
 		{
-			return icon.Applies();
+			return icon?.Applies() ?? new Condition(LocalizedText.Empty, () => false);
 		}
 		catch (Exception ex)
 		{
@@ -49,7 +51,15 @@ public class EnvironmentIconLoader
 	public static bool IsIconConditionMet(int type)
 	{
 		var condition = GetIconCondition(type);
-		return condition.IsMet();
+
+		try
+		{
+			return condition?.IsMet() ?? false;
+		}
+		catch (Exception ex)
+		{
+			throw new EnvironmentIconException($"Bad data supplied by Condition: {condition?.GetType()?.FullName}", ex);
+		}
 	}
 
 	public static string GetIconTooltip(int type)
@@ -58,8 +68,8 @@ public class EnvironmentIconLoader
 
 		try
 		{
-			var name = icon.DisplayName.Value;
-			var description = icon.Description.Value;
+			var name = icon?.DisplayName?.Value;
+			var description = icon?.Description?.Value;
 
 			return $"{name}\n{description}";
 		}
