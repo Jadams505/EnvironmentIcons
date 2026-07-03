@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using EnvironmentIcons.Exceptions;
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 using Terraria.ModLoader;
@@ -20,13 +22,28 @@ public class EnvironmentIconLoader
 	public static UIElement GetIconElement(int type)
 	{
 		var icon = GetIcon(type);
-		return icon.GetIconElement();
-	}
 
+		try
+		{
+			return icon.GetIconElement();
+		}
+		catch (Exception ex)
+		{
+			throw new EnvironmentIconException($"Bad data supplied by: {icon.FullName}", ex);
+		}
+	}
 	public static Condition GetIconCondition(int type)
 	{
 		var icon = GetIcon(type);
-		return icon.Applies();
+
+		try
+		{
+			return icon.Applies();
+		}
+		catch (Exception ex)
+		{
+			throw new EnvironmentIconException($"Bad data supplied by: {icon.FullName}", ex);
+		}
 	}
 
 	public static bool IsIconConditionMet(int type)
@@ -39,10 +56,17 @@ public class EnvironmentIconLoader
 	{
 		var icon = GetIcon(type);
 
-		var name = icon.DisplayName.Value;
-		var description = icon.Description.Value;
+		try
+		{
+			var name = icon.DisplayName.Value;
+			var description = icon.Description.Value;
 
-		return $"{name}\n{description}";
+			return $"{name}\n{description}";
+		}
+		catch (Exception ex)
+		{
+			throw new EnvironmentIconException($"Bad data supplied by: {icon.FullName}", ex);
+		}
 	}
 
 	internal static int Add(ModEnvironmentIcon icon)

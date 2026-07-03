@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent.UI.Elements;
@@ -34,12 +35,13 @@ public abstract class ModEnvironmentIcon : ModType, ILocalizedModType
 
 	/// <summary>
 	/// The UIElement that gets displayed for this icon.
-	/// <para/> Vanilla icons use <see cref="UIImage"/>.
+	/// <para/> Vanilla icons use <see cref="UIImageFramed"/>.
+	/// <para/> Note: This element will be set to 30x30 pixels in size when displayed on the UI.
 	/// </summary>
 	public virtual UIElement GetIconElement()
 	{
 		var asset = Main.Assets.Request<Texture2D>("Images/UI/Bestiary/Icon_Tags_Shadow");
-		return new UIImage(asset);
+		return new UIImageFramed(asset, new Rectangle(0, 120, 30, 30));
 	}
 
 	/// <summary>
