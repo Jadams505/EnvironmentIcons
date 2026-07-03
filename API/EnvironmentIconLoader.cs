@@ -115,5 +115,6 @@ public class EnvironmentIconLoader
 	internal static void Unload()
 	{
 		_icons.Clear();
+		_orderedIcons = [];
 	}
 }

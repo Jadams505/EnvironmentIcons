@@ -1,3 +1,4 @@
+using EnvironmentIcons.API;
 using Terraria.ModLoader;
 
 namespace EnvironmentIcons
@@ -7,5 +8,10 @@ namespace EnvironmentIcons
 	{
 		public const string ConditionLocalizationPath = "Mods.EnvironmentIcons.Conditions";
 		public static EnvironmentIcons Instance => ModContent.GetInstance<EnvironmentIcons>();
+
+		public override void Unload()
+		{
+			EnvironmentIconLoader.Unload();
+		}
 	}
 }
