@@ -17,6 +17,34 @@ public class EnvironmentIconLoader
 		return _icons[type];
 	}
 
+	public static UIElement GetIconElement(int type)
+	{
+		var icon = GetIcon(type);
+		return icon.GetIconElement();
+	}
+
+	public static Condition GetIconCondition(int type)
+	{
+		var icon = GetIcon(type);
+		return icon.Applies();
+	}
+
+	public static bool IsIconConditionMet(int type)
+	{
+		var condition = GetIconCondition(type);
+		return condition.IsMet();
+	}
+
+	public static string GetIconTooltip(int type)
+	{
+		var icon = GetIcon(type);
+
+		var name = icon.DisplayName.Value;
+		var description = icon.Description.Value;
+
+		return $"{name}\n{description}";
+	}
+
 	internal static int Add(ModEnvironmentIcon icon)
 	{
 		_icons.Add(icon);
@@ -48,40 +76,6 @@ public class EnvironmentIconLoader
 		}
 
 		_orderedIcons = sortedLayers.ToArray();
-	}
-
-	internal static string GetDescription(int type)
-	{
-		var icon = GetIcon(type);
-		return icon.Description.Value;
-	}
-
-	internal static UIElement GetIconElement(int type)
-	{
-		var icon = GetIcon(type);
-		return icon.GetIconElement();
-	}
-
-	internal static Condition GetIconCondition(int type)
-	{
-		var icon = GetIcon(type);
-		return icon.Applies();
-	}
-
-	internal static bool IsIconConditionMet(int type)
-	{
-		var condition = GetIconCondition(type);
-		return condition.IsMet();
-	}
-
-	internal static string GetIconTooltip(int type)
-	{
-		var icon = GetIcon(type);
-
-		var name = icon.DisplayName.Value;
-		var description = icon.Description.Value;
-
-		return $"{name}\n{description}";
 	}
 
 	internal static void Unload()

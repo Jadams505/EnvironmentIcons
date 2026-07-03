@@ -46,9 +46,18 @@ public abstract class ModEnvironmentIcon : ModType, ILocalizedModType
 	/// Use this to configure when the icon should be seen in the UI.
 	/// </summary>
 	/// <returns></returns>
-	public virtual Condition Applies() => new(LocalizedText.Empty, () => false);
+	public virtual Condition Applies() => new(LocalizedText.Empty, () => true);
 
-	public virtual IEnumerable<Position>? GetConstraints() => null;
+	/// <summary>
+	/// By default icons are sorted in load order.<br/>
+	/// This hook allows you to sort this icon before/after other icons.<br/>
+	/// Example:
+	/// <para>
+	/// <c>yield return new After(ModContent.GetInstance&lt;Corruption_EnvironmentIcon&gt;());</c>
+	/// </para>
+	/// By default, this hook returns <c>[]</c>, which indicates that this icon has no ordering constraints.
+	/// </summary>
+	public virtual IEnumerable<Position> GetConstraints() => [];
 
 	#region Sort Positions
 
