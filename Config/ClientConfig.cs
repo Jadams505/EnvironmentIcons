@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using EnvironmentIcons.Config.UI;
+using EnvironmentIcons.UI;
+using System.Collections.Generic;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
 
@@ -19,6 +21,11 @@ public class ClientConfig : ModConfig
 		Width = 0.15f,
 		Height = 0.01f,
 	};
+
+	public ItemDefinition TestItem = new();
+
+	[CustomModConfigItem(typeof(UIIconConfigElement))]
+	public string IconEnabler = "";
 
 	public PanelSettings GetCurrentSettings()
 	{

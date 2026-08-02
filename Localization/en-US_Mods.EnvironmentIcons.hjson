@@ -20,6 +20,21 @@ Configs: {
 			Label: Default Panel Settings
 			Tooltip: The default configuration that will be used if no override conditions apply
 		}
+
+		TestItem: {
+			Label: Test Item
+			Tooltip: ""
+		}
+
+		BlacklistIcons: {
+			Label: Blacklist Icons
+			Tooltip: ""
+		}
+
+		IconEnabler: {
+			Label: Icon Enabler
+			Tooltip: ""
+		}
 	}
 
 	PanelSettings: {
@@ -94,6 +109,15 @@ Configs: {
 
 		InventoryOpen: {
 			Label: Inventory Open
+			Tooltip: ""
+		}
+	}
+
+	UIEnvironmentIcon: {
+		Tooltip: ""
+
+		IconType: {
+			Label: Icon Type
 			Tooltip: ""
 		}
 	}
