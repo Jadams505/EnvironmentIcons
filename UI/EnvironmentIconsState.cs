@@ -1,6 +1,7 @@
 ﻿using EnvironmentIcons.API;
 using EnvironmentIcons.Config;
 using Microsoft.Xna.Framework;
+using System.Collections.Generic;
 using Terraria.ModLoader.UI.Elements;
 using Terraria.UI;
 
@@ -24,6 +25,8 @@ public class EnvironmentIconsState : UIState, IConfigurable<ClientConfig>
 			_updateDelay = value;
 		}
 	}
+
+	public HashSet<string> Blacklist { get; private set; } = [];
 
 	public override void OnInitialize()
 	{
@@ -85,7 +88,8 @@ public class EnvironmentIconsState : UIState, IConfigurable<ClientConfig>
 		{
 			if (icon is not UIEnvironmentIcon envIcon) continue;
 
-			var shouldBeActive = EnvironmentIconLoader.IsIconConditionMet(envIcon.IconType);
+			var shouldBeActive = EnvironmentIconLoader.IsIconConditionMet(envIcon.IconType) &&
+				!Blacklist.Contains(EnvironmentIconLoader.GetIcon(envIcon.IconType).FullName);
 
 			if (shouldBeActive)
 			{
@@ -104,6 +108,7 @@ public class EnvironmentIconsState : UIState, IConfigurable<ClientConfig>
 	{
 		Container!.GetConfigSettingsFrom(config);
 		UpdateDelay = config.GetCurrentSettings().UpdateDelay;
+		Blacklist = config.IconEnabler;
 	}
 
 	public virtual void ApplyConfigSettingsTo(ClientConfig config)
