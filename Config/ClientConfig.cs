@@ -25,7 +25,7 @@ public class ClientConfig : ModConfig
 	public ItemDefinition TestItem = new();
 
 	[CustomModConfigItem(typeof(UIIconConfigElement))]
-	public string IconEnabler = "";
+	public HashSet<string> IconEnabler = [];
 
 	public PanelSettings GetCurrentSettings()
 	{

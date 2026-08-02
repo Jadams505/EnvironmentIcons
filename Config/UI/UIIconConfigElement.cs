@@ -15,7 +15,7 @@ using Terraria.UI;
 
 namespace EnvironmentIcons.Config.UI;
 
-public class UIIconConfigElement : ConfigElement
+public class UIIconConfigElement : ConfigElement<HashSet<string>>
 {
 	public NestedUIGrid? Icons { get; private set; }
 	public override void OnBind()
@@ -50,15 +50,24 @@ public class UIIconConfigElement : ConfigElement
 			};
 			panel.SetPadding(0f);
 
-			panel.Append(new UIEnvironmentIcon(icon.Type)
+			var uiIcon = new UIEnvironmentIcon(icon.Type)
 			{
 				Width = { Percent = 1f },
 				Height = { Percent = 1f },
-			});
+			};
+
+			// populate with saved config values
+			if (Value.Contains(icon.FullName))
+			{
+				panel.IsEnabled = false;
+			}
+
+			panel.Append(uiIcon);
 
 			panel.OnLeftClick += (m, e) =>
 			{
 				panel.Toggle();
+				UpdateConfigChanges(icon.FullName, panel.IsEnabled);
 			};
 			Icons!.Add(panel);
 		}
@@ -67,16 +76,27 @@ public class UIIconConfigElement : ConfigElement
 		Height.Set(30f * 4f, 0f);
 	}
 
-	public override void OnInitialize()
+	private void UpdateConfigChanges(string iconFullName, bool status)
 	{
-		
+		var list = Value;
+		if (list is null)
+			return;
+
+		if (list.Contains(iconFullName) && status)
+		{
+			list.Remove(iconFullName);
+			Value = list;
+		}
+		else if (!status)
+		{
+			list.Add(iconFullName);
+			Value = list;
+		}
 	}
 
 	protected override void DrawSelf(SpriteBatch spriteBatch)
 	{
 		base.DrawSelf(spriteBatch);
-
-		//InnerIcon?.Draw(spriteBatch);
 	}
 }
 
@@ -105,7 +125,7 @@ public class UIEnabledPanel : UIPanel
 	}
 }
 
-// Copied from tNodLoader to support nested scrolling
+// Copied from tModLoader to support nested scrolling
 public class NestedUIGrid : UIGrid
 {
 	public NestedUIGrid()
