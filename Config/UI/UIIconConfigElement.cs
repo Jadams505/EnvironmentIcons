@@ -55,6 +55,7 @@ public class UIIconConfigElement : ConfigElement<HashSet<string>>
 			};
 
 			// populate with saved config values
+			// TODO: this doesn't support legacy names, but do I need to?
 			if (Value.Contains(icon.FullName))
 			{
 				panel.IsEnabled = false;

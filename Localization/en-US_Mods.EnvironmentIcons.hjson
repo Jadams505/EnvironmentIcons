@@ -21,16 +21,6 @@ Configs: {
 			Tooltip: The default configuration that will be used if no override conditions apply
 		}
 
-		TestItem: {
-			Label: Test Item
-			Tooltip: ""
-		}
-
-		BlacklistIcons: {
-			Label: Blacklist Icons
-			Tooltip: ""
-		}
-
 		IconBlacklist: {
 			Label: Icon Disabler
 			Tooltip: ""
