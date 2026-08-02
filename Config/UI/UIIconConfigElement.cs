@@ -4,12 +4,10 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria.GameContent.UI.Elements;
+using Terraria.Localization;
 using Terraria.ModLoader.Config.UI;
+using Terraria.ModLoader.UI;
 using Terraria.ModLoader.UI.Elements;
 using Terraria.UI;
 
@@ -50,7 +48,7 @@ public class UIIconConfigElement : ConfigElement<HashSet<string>>
 			};
 			panel.SetPadding(0f);
 
-			var uiIcon = new UIEnvironmentIcon(icon.Type)
+			var uiIcon = new UIConfigEnvironmentIcon(icon.Type)
 			{
 				Width = { Percent = 1f },
 				Height = { Percent = 1f },
@@ -68,6 +66,16 @@ public class UIIconConfigElement : ConfigElement<HashSet<string>>
 			{
 				panel.Toggle();
 				UpdateConfigChanges(icon.FullName, panel.IsEnabled);
+			};
+
+			uiIcon.DisplayText = () =>
+			{
+				var orig = EnvironmentIconLoader.GetIconTooltip(uiIcon.IconType);
+				var enabled = panel.IsEnabled ? 
+					$"[c/00FF00:{Language.GetText("Mods.EnvironmentIcons.UI.Enabled")}]" :
+					$"[c/FF0000:{Language.GetText("Mods.EnvironmentIcons.UI.Disabled")}]";
+				var mod = Language.GetText("Mods.EnvironmentIcons.UI.AddedMod").Format(EnvironmentIconLoader.GetIcon(uiIcon.IconType).Mod.DisplayNameClean);
+				return $"{orig}\n{enabled}\n{mod}";
 			};
 			Icons!.Add(panel);
 		}
@@ -146,6 +154,24 @@ public class NestedUIGrid : UIGrid
 		else
 		{
 			base.ScrollWheel(evt);
+		}
+	}
+}
+
+public class UIConfigEnvironmentIcon : UIEnvironmentIcon
+{
+	public Func<string> DisplayText { get; set; }
+
+	public UIConfigEnvironmentIcon(int iconType) : base(iconType)
+	{
+		DisplayText = () => EnvironmentIconLoader.GetIconTooltip(IconType);
+	}
+
+	protected override void DrawSelf(SpriteBatch spriteBatch)
+	{
+		if (IsMouseHovering)
+		{
+			UICommon.TooltipMouseText(DisplayText());
 		}
 	}
 }

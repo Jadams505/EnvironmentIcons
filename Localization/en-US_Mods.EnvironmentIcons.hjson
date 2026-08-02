@@ -153,3 +153,9 @@ Conditions: {
 	Blizzard: During a Blizzard
 	Sandstorm: During a Sandstorm
 }
+
+UI: {
+	Enabled: Enabled
+	Disabled: Disabled
+	AddedMod: Added by Mod: {0}
+}

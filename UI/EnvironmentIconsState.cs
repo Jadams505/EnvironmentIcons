@@ -88,8 +88,8 @@ public class EnvironmentIconsState : UIState, IConfigurable<ClientConfig>
 		{
 			if (icon is not UIEnvironmentIcon envIcon) continue;
 
-			var shouldBeActive = EnvironmentIconLoader.IsIconConditionMet(envIcon.IconType) &&
-				!Blacklist.Contains(EnvironmentIconLoader.GetIcon(envIcon.IconType).FullName);
+			var shouldBeActive = !Blacklist.Contains(EnvironmentIconLoader.GetIcon(envIcon.IconType).FullName)
+				&& EnvironmentIconLoader.IsIconConditionMet(envIcon.IconType);
 
 			if (shouldBeActive)
 			{
