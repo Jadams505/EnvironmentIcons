@@ -31,8 +31,8 @@ Configs: {
 			Tooltip: ""
 		}
 
-		IconEnabler: {
-			Label: Icon Enabler
+		IconBlacklist: {
+			Label: Icon Disabler
 			Tooltip: ""
 		}
 	}

@@ -22,10 +22,8 @@ public class ClientConfig : ModConfig
 		Height = 0.01f,
 	};
 
-	public ItemDefinition TestItem = new();
-
 	[CustomModConfigItem(typeof(UIIconConfigElement))]
-	public HashSet<string> IconEnabler = [];
+	public HashSet<string> IconBlacklist = [];
 
 	public PanelSettings GetCurrentSettings()
 	{

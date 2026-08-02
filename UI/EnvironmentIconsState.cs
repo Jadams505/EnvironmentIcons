@@ -108,7 +108,7 @@ public class EnvironmentIconsState : UIState, IConfigurable<ClientConfig>
 	{
 		Container!.GetConfigSettingsFrom(config);
 		UpdateDelay = config.GetCurrentSettings().UpdateDelay;
-		Blacklist = config.IconEnabler;
+		Blacklist = config.IconBlacklist;
 	}
 
 	public virtual void ApplyConfigSettingsTo(ClientConfig config)
