@@ -13,7 +13,7 @@ using Terraria.UI;
 
 namespace EnvironmentIcons.Config.UI;
 
-public class UIIconConfigElement : ConfigElement<HashSet<string>>
+internal class UIIconConfigElement : ConfigElement<HashSet<string>>
 {
 	public NestedUIGrid? Icons { get; private set; }
 	public override void OnBind()
@@ -109,7 +109,7 @@ public class UIIconConfigElement : ConfigElement<HashSet<string>>
 	}
 }
 
-public class UIEnabledPanel : UIPanel
+internal class UIEnabledPanel : UIPanel
 {
 	public bool IsEnabled { get; set; } = true;
 
@@ -135,7 +135,7 @@ public class UIEnabledPanel : UIPanel
 }
 
 // Copied from tModLoader to support nested scrolling
-public class NestedUIGrid : UIGrid
+internal class NestedUIGrid : UIGrid
 {
 	public NestedUIGrid()
 	{
@@ -159,7 +159,7 @@ public class NestedUIGrid : UIGrid
 	}
 }
 
-public class UIConfigEnvironmentIcon : UIEnvironmentIcon
+internal class UIConfigEnvironmentIcon : UIEnvironmentIcon
 {
 	public Func<string> DisplayText { get; set; }
 
